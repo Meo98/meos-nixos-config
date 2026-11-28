@@ -52,8 +52,8 @@
     "sha256": "7eadde1d74ab42cc838862fe3f831e3cf3c9fa6ba5e2bf04e2824bbc47146134"
   },
   "solidcraft": {
-    "version": "0.50.0",
-    "sha256": "f3afd0df54df5cfba281fe0d2b0476f87f154606464bd21b0094226063505d88",
+    "version": "0.51.2",
+    "sha256": "aa10bfa6b4f64e3ced99ebc4678e5f55f99bb03b042396ce90a59d3606f82e2e",
     "owner": "tangency-labs"
   }
 }
