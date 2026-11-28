@@ -170,21 +170,25 @@
         # nixpkgs-Kanal nicht die ArtCraft-Updates.
         echo "→ ArtCraft-Versionen pruefen..."
         artcraft-update ~/nixos-config || echo "⚠ artcraft-update fehlgeschlagen, alte Versionen bleiben"
+        # MODIFIED 2026-11-28: dasselbe fuer Orca/Bambu/JLCONE (app-versions.json);
+        # der Rollback unten behandelt beide JSON-Dateien zusammen.
+        echo "→ Programm-Versionen pruefen (Orca, Bambu, JLCONE)..."
+        app-update ~/nixos-config || echo "⚠ app-update fehlgeschlagen, alte Versionen bleiben"
         echo "→ Building mit neuer flake.lock (Update zaehlt erst bei Erfolg)..."
         if ! nh os build --hostname ${nixosTarget}; then
           echo "✗ Build mit neuen Inputs fehlgeschlagen — flake.lock wird zurueckgerollt."
           git -C ~/nixos-config checkout HEAD -- flake.lock
-          if git -C ~/nixos-config diff --quiet HEAD -- modules/meo/artcraft-versions.json; then
+          if git -C ~/nixos-config diff --quiet HEAD -- modules/meo/artcraft-versions.json modules/meo/app-versions.json; then
             echo "→ Rollback done. System und GitHub unveraendert."
             return 1
           fi
-          echo "→ Zweiter Versuch: nur ArtCraft-Updates auf bisherigem nixpkgs..."
+          echo "→ Zweiter Versuch: nur App-Updates (ArtCraft, Orca, ...) auf bisherigem nixpkgs..."
           if ! nh os build --hostname ${nixosTarget}; then
-            git -C ~/nixos-config checkout HEAD -- modules/meo/artcraft-versions.json
-            echo "✗ Auch ArtCraft allein baut nicht — komplett zurueckgerollt."
+            git -C ~/nixos-config checkout HEAD -- modules/meo/artcraft-versions.json modules/meo/app-versions.json
+            echo "✗ Auch die App-Updates allein bauen nicht — komplett zurueckgerollt."
             return 1
           fi
-          echo "✓ ArtCraft-Updates bauen; nixpkgs bleibt auf dem alten Stand."
+          echo "✓ App-Updates bauen; nixpkgs bleibt auf dem alten Stand."
         fi
         _zpush || return 1
         nh os switch --hostname ${nixosTarget}

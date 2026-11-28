@@ -1,4 +1,6 @@
-self: super: {
+self: super: let
+  v = (builtins.fromJSON (builtins.readFile ./app-versions.json)).jlcone;
+in {
   # ADDED 2026-09-07: JLCONE = offizieller JLCPCB-Desktop-Client (Electron)
   # fuer PCB/PCBA/CNC-Bestellungen. Grund: App-exklusive Rabatte (Coupon-
   # Paket bei Installation + zufaelliger 1-20-$-Sofortrabatt beim Checkout
@@ -10,13 +12,16 @@ self: super: {
   #     https://rs.jlcone.com/static/APP/app_version/jlcone-<ver>.deb
   #   nix hash file --sri jlcone.deb
   # Der CDN lehnt curls Standard-User-Agent ab, daher curlOptsList.
+  # MODIFIED 2026-11-28: version/url/hash kommen aus app-versions.json,
+  # gepflegt von `app-update` (modules/meo/scripts/app-update.nix) in `fu`
+  # und im naechtlichen update-prewarm. Nicht mehr von Hand bumpen.
+  # Quelle: electron-Feed latest-linux.yml (sha512 dort), nicht mehr AUR.
   jlcone = super.stdenv.mkDerivation rec {
     pname = "jlcone";
-    version = "1.0.73"; # 2026-11-23 von 1.0.69: Update-Hinweis versteckte das Login-Fenster
+    inherit (v) version; # 2026-11-23: 1.0.69 -> 1.0.73, Update-Hinweis versteckte das Login-Fenster
 
     src = super.fetchurl {
-      url = "https://rs.jlcone.com/static/APP/app_version/jlcone-${version}.deb";
-      hash = "sha256-Nf4nim48jegVERfsVFLMLB3NR0DlK/IsujPPSPrmVF4=";
+      inherit (v) url hash;
       curlOptsList = [ "--user-agent" "Mozilla/5.0" ];
     };
 

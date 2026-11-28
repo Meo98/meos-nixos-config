@@ -21,7 +21,8 @@
     (import ../../modules/meo/insync-debug-fix.nix)
     # oder wenn im Repo relativ:
     # (import ../overlays/bambu.nix)
-    (import ../../modules/meo/masterpdfeditor-fix.nix) # 5.9.98->5.9.99 (Upstream-404)
+    # REMOVED 2026-11-28: masterpdfeditor-fix.nix, nixpkgs hat selbst 5.9.99.
+    # Bei erneutem 404 (Hersteller loescht alte Tarballs): git log -- modules/meo/masterpdfeditor-fix.nix
     # Muss zusammen mit mouse-scroll-multiplier = discrete:1.5 in
     # modules/upstream/home/terminals/ghostty.nix laufen: der Multiplikator ist
     # auf die GEPATCHTE Rechnung geeicht. Ohne den Patch klemmt Ghostty jeden

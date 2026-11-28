@@ -319,3 +319,4 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
   entfernt, Platzhalter bleibt). User hat die Fehlerausgabe selbst geholt und eingefügt; Claude hat die Schutzabfrage
   in `home/stylix.nix` um `visible` ergänzt. Verständnisfrage gestellt: Welche Datei und welche Option nennt die
   Fehlermeldung, und was verlangt sie wörtlich?
+- 2026-11-28: Auto-Update für Orca/Bambu/JLCONE (`app-update`) von Claude gebaut. Übung an User: nach `fr` selbst `app-update` laufen lassen und Ausgabe deuten; Frage: warum braucht der Rollback in `fu` beide JSON-Dateien?

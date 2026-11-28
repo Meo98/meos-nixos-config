@@ -1,6 +1,8 @@
 {pkgs, ...}: let
   # ADDED 2026-10-22: ArtCraft-Versionen folgen Latest (siehe artcraft.nix).
   artcraftUpdate = import ./scripts/artcraft-update.nix {inherit pkgs;};
+  # ADDED 2026-11-28: dasselbe fuer Orca/Bambu/JLCONE (app-versions.json)
+  appUpdate = import ./scripts/app-update.nix {inherit pkgs;};
 
   # Prio 1 — Update-Pre-warm (lokal-first). Baut nachts die NEUE Generation
   # (mit frischer flake.lock) OHNE zu switchen, und benachrichtigt:
@@ -12,7 +14,7 @@
   # NIE an (die wuerde 'fr' sonst committen/pushen). Kein switch, kein push.
   prewarm = pkgs.writeShellApplication {
     name = "update-prewarm";
-    runtimeInputs = (with pkgs; [git nix jq coreutils diffutils libnotify]) ++ [artcraftUpdate];
+    runtimeInputs = (with pkgs; [git nix jq coreutils diffutils libnotify]) ++ [artcraftUpdate appUpdate];
     text = ''
       set -uo pipefail
 
@@ -88,6 +90,7 @@
       # ArtCraft-Apps auf Latest heben (nur in der Scratch-Kopie), damit der
       # Test genau das baut, was `fu` gleich einspielen wuerde.
       artcraft-update "$SCRATCH" >>"$LOG" 2>&1 || true
+      app-update "$SCRATCH" >>"$LOG" 2>&1 || true
 
       # nixpkgs-Datum der neuen Lock ermitteln (fuer die Meldung)
       npnode="$(jq -r '.nodes.root.inputs.nixpkgs' "$SCRATCH/flake.lock" 2>/dev/null)"
@@ -116,7 +119,7 @@
     '';
   };
 in {
-  home.packages = [prewarm artcraftUpdate];
+  home.packages = [prewarm artcraftUpdate appUpdate];
 
   systemd.user.services.update-prewarm = {
     Unit = {

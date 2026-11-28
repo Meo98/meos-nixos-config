@@ -1,0 +1,26 @@
+{
+  "bambu-studio": {
+    "source": "github",
+    "repo": "bambulab/BambuStudio",
+    "asset": "^BambuStudio_ubu(ntu)?24(\\.04)?-v[0-9.]+-[0-9]+\\.AppImage$",
+    "version": "02.09.02.62",
+    "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/BambuStudio_ubu24-v02.09.02.62-20261124164959.AppImage",
+    "hash": "sha256-AanSUXnfZJXss9QCYoIysxoQz/H4mR8FKYg4Ot9oDuo="
+  },
+  "jlcone": {
+    "source": "electron",
+    "feed": "https://rs.jlcone.com/static/APP/app_version/latest-linux.yml",
+    "asset": "\\.deb$",
+    "version": "1.0.74",
+    "url": "https://rs.jlcone.com/static/APP/app_version/jlcone-1.0.74.deb",
+    "hash": "sha512-Yx9x3Fc9RAxoVkdmD5k3kCxeOS5GYJkU+IMZVqNxixMIkD43Fjg3i23HX4gZ5FQICQ2da+AJTDhjDSzTosgf+g=="
+  },
+  "orca-slicer": {
+    "source": "github",
+    "repo": "OrcaSlicer/OrcaSlicer",
+    "asset": "^OrcaSlicer_Linux_AppImage_Ubuntu2404_V[0-9.]+\\.AppImage$",
+    "version": "2.5.3",
+    "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage",
+    "hash": "sha256-nyZ76w1iZNAybIiGFtKlqBRhrLhH3hxEpaMXizBJuJo="
+  }
+}

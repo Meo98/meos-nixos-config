@@ -1,4 +1,6 @@
-self: super: {
+self: super: let
+  v = (builtins.fromJSON (builtins.readFile ./app-versions.json)).orca-slicer;
+in {
   # ADDED 2026-11-21: OrcaSlicer 2.5.2 als offizielle AppImage statt nixpkgs
   # (dort noch 2.4.2, from-source). Grund: Python-Plugins gibt es erst ab 2.5.
   # Die AppImage bringt das eingebettete CPython und `uv` (fuer Plugin-
@@ -10,14 +12,16 @@ self: super: {
   # Version-Bump: gh release view --repo OrcaSlicer/OrcaSlicer, dann
   #   nix store prefetch-file --hash-type sha256 <url>
   # und gegen das `digest`-Feld des Release-Assets vergleichen.
+  # MODIFIED 2026-11-28: version/url/hash kommen aus app-versions.json,
+  # gepflegt von `app-update` (modules/meo/scripts/app-update.nix) in `fu`
+  # und im naechtlichen update-prewarm. Nicht mehr von Hand bumpen.
   orca-slicer = super.appimageTools.wrapType2 rec {
     pname = "orca-slicer";
-    version = "2.5.2";
+    inherit (v) version;
 
     src = super.fetchurl {
-      url = "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v${version}/OrcaSlicer_Linux_AppImage_Ubuntu2404_V${version}.AppImage";
-      # verifiziert gegen das GitHub-Asset-Digest (22fa8888…b0a870)
-      sha256 = "sha256-IvqIiE3sP9vSnpDLqZEvz/b7V6YLG9wabBicYaawqHA=";
+      # Hash = GitHub-Asset-Digest des Releases (app-update prueft das)
+      inherit (v) url hash;
     };
 
     profile = ''

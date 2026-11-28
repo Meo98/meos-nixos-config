@@ -1,4 +1,6 @@
 self: super: let
+  # MODIFIED 2026-11-28: version/url/hash aus app-versions.json (app-update).
+  v = (builtins.fromJSON (builtins.readFile ./app-versions.json)).bambu-studio;
   # ADDED 2026-08-06: Rest-Clipping im Send-Print-Dialog (Toggle-Spalte rechts)
   # besteht auch mit globalem Noto Sans weiter — Noto ist minimal breiter als
   # Bambus Referenzfont "Ubuntu" (Ubuntu 24.04 = deren Test-Plattform, dort
@@ -44,15 +46,13 @@ in {
     # Namensschema der AppImage hat sich geaendert: frueher
     # "Bambu_Studio_ubuntu-${ubuntu_version}.AppImage", jetzt
     # "BambuStudio_ubuntu24.04-v${version}-${buildstamp}.AppImage".
-    # Bei kuenftigem Bump: neue Version + buildstamp aus dem GitHub-Release holen
-    #   gh release view --repo bambulab/BambuStudio --json tagName,assets
-    # dann Hash: nix store prefetch-file --hash-type sha256 <url>
-    version = "02.08.02.61";
-    buildstamp = "20260820225108";
+    # MODIFIED 2026-11-28: Bump laeuft automatisch ueber `app-update` (neuestes
+    # stabiles GitHub-Release, Asset-Regex in app-versions.json; ab 2.9 heisst
+    # die Datei "BambuStudio_ubu24-v…"). Kein Pin von Hand mehr.
+    inherit (v) version;
 
     src = super.fetchurl {
-      url = "https://github.com/bambulab/BambuStudio/releases/download/v${version}/BambuStudio_ubuntu24.04-v${version}-${buildstamp}.AppImage";
-      sha256 = "sha256-1QGxA/rFQkUT7A6Na8FF+zBxneLH2U1zINcjdAyBp/0=";
+      inherit (v) url hash;
     };
   
     # HINWEIS 2026-08-04: Per-App-FONTCONFIG_FILE (Noto-Sans-Umbiegung) damals
