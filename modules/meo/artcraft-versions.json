@@ -4,24 +4,24 @@
     "sha256": "05747b3e527e1e0a0c1de39970361cf38c8fca7e8d3e3601ef2082fb0e6dd17f"
   },
   "vectorcraft": {
-    "version": "0.24.1",
-    "sha256": "bdce7e82e981f9f4ed0bf25fa6f25e6fe4fab27e89641e6f948899e01b13a514"
+    "version": "0.25.0",
+    "sha256": "87e1fa9f292620ddf0e3a06ce7ef63a32a1a8435e9bb5eef5a9970b1a5d3e30d"
   },
   "designcraft": {
-    "version": "0.21.1",
-    "sha256": "bb08f639ca036da0d271aca1f1f4c9bd711415c4f7e085bc1bf42d7b1f6e0c03"
+    "version": "0.22.0",
+    "sha256": "f848d467e462c408dcab166d70f4c1b4a847cc0d2975e593441f03d752a7efa4"
   },
   "lightcraft": {
-    "version": "0.21.1",
-    "sha256": "c4212da22777a0000d9eb66c85b7865e9e9911f47a60207d7852b7c063ada8a9"
+    "version": "0.22.0",
+    "sha256": "ffcc2c93c821a49aea5daf3fe16e4925055d051889822e58ab115aee1aa381d3"
   },
   "filmcraft": {
-    "version": "0.20.1",
-    "sha256": "4a25aecb2e9481b65e7353528bca9e4a8c5388dd55f1486ffe64502e08bdfa02"
+    "version": "0.21.0",
+    "sha256": "3479b541325f0ceb6353a8322af85b6e4f14fe035f322190906f8d3cf8a3b9a5"
   },
   "effectcraft": {
-    "version": "0.25.1",
-    "sha256": "7da14f5ca82027e2cb709dc91806c70ce41ff432adf27d2d0a37889d21b7a1ba"
+    "version": "0.26.0",
+    "sha256": "34bb3aa28e07ad910651337b56488d8f231e5e8fc643da6678279e6607b25e8b"
   },
   "pdfcraft": {
     "version": "0.22.0",
@@ -32,28 +32,28 @@
     "sha256": "10176ffa8b8b4e0d298516c656b201959bb8280444f059d7b8838b6a691590de"
   },
   "gridcraft": {
-    "version": "0.19.1",
-    "sha256": "5b1ce10ad6c7a2d389249dfd259010014a85fce1aa42c627fc4cda571671e221"
+    "version": "0.20.0",
+    "sha256": "1dbbf8f11a7a3af6dff2b7d094107a26e2ff2a5014d5fb9a9553707c0f1d2235"
   },
   "deckcraft": {
-    "version": "0.19.1",
-    "sha256": "8295d0fb795bbd0c7ab8ae97cdf0993e1e6cf14d90aac35aab78b816dcdaa2fe"
+    "version": "0.20.0",
+    "sha256": "55343fb3b2dcb1ffca35623b0f8321cdee59639edfad2c66a30bfba960058ed0"
   },
   "soundcraft": {
-    "version": "0.20.1",
-    "sha256": "4dbb402a413ec2a53103b9fa77d6356e6feeb086d94975c95e635c74b434daf8"
+    "version": "0.21.0",
+    "sha256": "26844a28fb90a0491b9d170a9d42c102f75be2d23341309b667a1fd45cef6210"
   },
   "cadcraft": {
-    "version": "0.20.1",
-    "sha256": "e7a5d244500fe45ccabfa85c632c25ecda1fb03799c318d9ad541f65b150e78f"
+    "version": "0.21.0",
+    "sha256": "ff4123478f18e5a7e9d0678c1dd9131ede72868f2bfd4201e09b89be9c5c75ee"
   },
   "craft-anything": {
     "version": "0.6.1",
     "sha256": "7eadde1d74ab42cc838862fe3f831e3cf3c9fa6ba5e2bf04e2824bbc47146134"
   },
   "solidcraft": {
-    "version": "0.51.2",
-    "sha256": "aa10bfa6b4f64e3ced99ebc4678e5f55f99bb03b042396ce90a59d3606f82e2e",
+    "version": "0.52.0",
+    "sha256": "8c357a823c0b9fb09a67dcf951a0693341319e14e72c385ac263bc3c7299d94e",
     "owner": "tangency-labs"
   }
 }
