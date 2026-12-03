@@ -320,3 +320,10 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
   in `home/stylix.nix` um `visible` ergänzt. Verständnisfrage gestellt: Welche Datei und welche Option nennt die
   Fehlermeldung, und was verlangt sie wörtlich?
 - 2026-11-28: Auto-Update für Orca/Bambu/JLCONE (`app-update`) von Claude gebaut. Übung an User: nach `fr` selbst `app-update` laufen lassen und Ausgabe deuten; Frage: warum braucht der Rollback in `fu` beide JSON-Dateien?
+- 2026-12-01: Orca-Druck «Lawn chair» (4 Stühle, PETG mit PLA-Stützen, 0.08 mm) dauerte 25,5 h. Claude hat per
+  Orca-CLI Varianten nachgemessen (826 Düsenwechsel + Reinigungsturm = Hauptkosten) und zwei Projektdateien in
+  `~/Downloads` gelegt. **Mini-Aufgabe (Stufe 1):** eine Variante öffnen, slicen, Zeit mit Claudes Zahl vergleichen;
+  Frage: warum kostet eine Stütze aus anderem Material auf jeder Schicht Zeit?
+- 2026-12-01: Projekt «11970.00 Musikalische Antenne» angelegt (Claude), Störung «kein Ton». User hat selbst
+  eingegrenzt: Lautsprecher am Pi geht. **Mini-Aufgabe (Stufe 4 vorgezogen, Hinweis 1):** am Pi herausfinden,
+  ob MIDI vom Theremin ankommt. Befehle stehen als Rückfall im README des Projekts. Ausgang offen.

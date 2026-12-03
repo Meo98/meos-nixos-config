@@ -28,7 +28,14 @@ let
   version = "7.13.1";
 in
 {
-  realvnc-vnc-viewer = prev.realvnc-vnc-viewer.overrideAttrs (old: {
+  # MODIFIED 2026-12-01: eigenstaendiger Bau statt `overrideAttrs` auf dem
+  # nixpkgs-Paket. nixpkgs hat `realvnc-vnc-viewer` zu einer buildFHSEnv-Huelle
+  # um 8.5.0 umgebaut. `overrideAttrs` aenderte dort nur noch Name und ein
+  # unbenutztes `src`: das Paket hiess 7.13.1, startete aber 8.5.0 (Bezahlplan).
+  # Dieser Bau haengt an nichts aus der nixpkgs-Definition mehr, ein `fu`
+  # kann die Version also nicht mehr verschieben.
+  realvnc-vnc-viewer = prev.stdenv.mkDerivation {
+    pname = "realvnc-vnc-viewer";
     inherit version;
 
     # MODIFIED 2026-11-19: fetchurl statt requireFile. Die Datei wird beim
@@ -42,5 +49,40 @@ in
       hash = "sha256-chLYGJPyewHe+b0sGs7Oa6J8E474eLl70ErkdnJ7+jI=";
       url = "https://web.archive.org/web/20250817145326id_/https://downloads.realvnc.com/download/file/viewer.files/VNC-Viewer-${version}-Linux-x64.rpm";
     };
-  });
+
+    nativeBuildInputs = [
+      prev.autoPatchelfHook
+      prev.rpmextract
+    ];
+    # Das Binary braucht nur libX11, libXext und libgcc_s (patchelf --print-needed).
+    buildInputs = [
+      prev.libx11
+      prev.libxext
+      prev.stdenv.cc.cc.lib
+    ];
+
+    unpackPhase = ''
+      rpmextract $src
+    '';
+
+    installPhase = ''
+      runHook preInstall
+
+      mv usr $out
+      # Icon ohne festen /usr-Pfad, sonst findet der Starter es nicht.
+      substituteInPlace $out/share/applications/realvnc-vncviewer.desktop \
+        --replace-fail /usr/share/icons/hicolor/48x48/apps/vncviewer48x48.png vncviewer48x48
+      # Alter Paketname als zweiter Befehl, damit Gewohnheit und Skripte weiter gehen.
+      ln -s vncviewer $out/bin/realvnc-vnc-viewer
+
+      runHook postInstall
+    '';
+
+    meta = {
+      description = "RealVNC Viewer 7.x (letzte Version ohne Anmeldezwang)";
+      license = prev.lib.licenses.unfree;
+      platforms = [ "x86_64-linux" ];
+      mainProgram = "vncviewer";
+    };
+  };
 }
