@@ -20,6 +20,46 @@
     ", sortieren"
     "i Spalten"
   ];
+
+  # ADDED 2026-12-05: Ordner, in denen das Neueste (zuletzt geändert) oben
+  # steht. Pfade relativ zu ~; Unterordner zählen mit. Alle anderen Ordner
+  # werden bei jedem Wechsel auf natürliche ABC-Sortierung zurückgesetzt.
+  neuesteZuerst = [
+    "Downloads"
+    "Handy-Fotos"
+    "Pictures/ScreenShots" # niri (screenshot-path in modules/meo/niri/default.nix)
+    "Pictures/Screenshots" # swappy
+  ];
+
+  # Kleines Plugin: hört auf jeden Ordnerwechsel (cd) und setzt die Sortierung.
+  # Eine mit `,` von Hand gewählte Sortierung gilt bis zum nächsten Wechsel.
+  ordner-sortierung = pkgs.writeTextDir "main.lua" ''
+    local home = os.getenv("HOME")
+    local neueste = { ${builtins.concatStringsSep ", " (map (p: ''"${p}"'') neuesteZuerst)} }
+
+    local function ist_neueste(pfad)
+      for _, rel in ipairs(neueste) do
+        local p = home .. "/" .. rel
+        if pfad == p or pfad:sub(1, #p + 1) == p .. "/" then
+          return true
+        end
+      end
+      return false
+    end
+
+    local function setup()
+      ps.sub("cd", function()
+        local pfad = tostring(cx.active.current.cwd)
+        if ist_neueste(pfad) then
+          ya.emit("sort", { "mtime", reverse = true, dir_first = false })
+        else
+          ya.emit("sort", { "natural", reverse = false, dir_first = true, sensitive = false })
+        end
+      end)
+    end
+
+    return { setup = setup }
+  '';
 in {
   programs.yazi = {
     enable = true;
@@ -47,6 +87,8 @@ in {
       # ADDED 2026-11-19: Vorschau maximieren (T), Papierkorb zurückholen (u/U).
       toggle-pane = pkgs.yaziPlugins.toggle-pane;
       restore = pkgs.yaziPlugins.restore;
+      # ADDED 2026-12-05: Sortierung pro Ordner (Liste `neuesteZuerst` oben).
+      ordner-sortierung = ordner-sortierung;
       # what-size ist nicht in nixpkgs, darum direkt von GitHub auf einen festen
       # Stand gepinnt (braucht yazi >= 26.8.15). Taste: i g.
       what-size = pkgs.fetchFromGitHub {
@@ -69,6 +111,7 @@ in {
     initLua = ''
       require("full-border"):setup()
       require("git"):setup()
+      require("ordner-sortierung"):setup()
       require("smart-enter"):setup {
         open_multi = true,
       }
