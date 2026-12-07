@@ -87,6 +87,12 @@ in {
       # ADDED 2026-11-19: Vorschau maximieren (T), Papierkorb zurückholen (u/U).
       toggle-pane = pkgs.yaziPlugins.toggle-pane;
       restore = pkgs.yaziPlugins.restore;
+      # ADDED 2026-12-07: vier weitere aus der offiziellen Sammlung
+      # (yazi-rs/plugins). Tasten in keymap.nix: p, + und =, g s, c v.
+      smart-paste = pkgs.yaziPlugins.smart-paste;
+      zoom = pkgs.yaziPlugins.zoom;
+      vcs-files = pkgs.yaziPlugins.vcs-files;
+      diff = pkgs.yaziPlugins.diff;
       # ADDED 2026-12-05: Sortierung pro Ordner (Liste `neuesteZuerst` oben).
       ordner-sortierung = ordner-sortierung;
       # what-size ist nicht in nixpkgs, darum direkt von GitHub auf einen festen
@@ -162,6 +168,8 @@ in {
   # ouch = Archiv-Handling (ouch-Plugin), chafa = Bild-Preview-Fallback,
   # imagemagick/fd/p7zip = Previews & Suche.
   home.packages = with pkgs; [
+    # ADDED 2026-12-07: y kopiert auch ins System-Clipboard (Taste in keymap.nix).
+    (import ./yazi-clip.nix {inherit pkgs;})
     ouch
     trash-cli # ADDED 2026-11-19: braucht das restore-Plugin (u/U)
     imagemagick

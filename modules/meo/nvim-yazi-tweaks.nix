@@ -182,6 +182,11 @@ in
         };
       };
 
+      # ADDED 2026-12-07: yazi.nvim -- yazi als schwebendes Fenster in nvim.
+      # Startet das normale yazi-Programm, also gelten Keymap und Plugins aus
+      # modules/upstream/home/yazi/. Tasten: <leader>- und <leader>_ (unten).
+      yazi.enable = true;
+
       # Besseres UI fuer vim.ui.input/select (rename, code-action, etc.)
       dressing.enable = true;
 
@@ -246,6 +251,19 @@ in
         mode = ["n"];
         action = "<cmd>Telescope find_files<cr>";
         options.desc = "Find files";
+      }
+      # yazi.nvim: Dateimanager oeffnen
+      {
+        key = "<leader>-";
+        mode = ["n"];
+        action = "<cmd>Yazi<cr>";
+        options.desc = "yazi bei der aktuellen Datei oeffnen";
+      }
+      {
+        key = "<leader>_";
+        mode = ["n"];
+        action = "<cmd>Yazi cwd<cr>";
+        options.desc = "yazi im Arbeitsverzeichnis oeffnen";
       }
       # Esc im Normal-Mode loescht das Such-Highlight.
       # <cmd> statt : -- so wird der Modus nicht verlassen und ein

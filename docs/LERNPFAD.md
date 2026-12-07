@@ -328,10 +328,17 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
 - 2026-12-01: Projekt «11970.00 Musikalische Antenne» angelegt (Claude), Störung «kein Ton». User hat selbst
   eingegrenzt: Lautsprecher am Pi geht. **Mini-Aufgabe (Stufe 4 vorgezogen, Hinweis 1):** am Pi herausfinden,
   ob MIDI vom Theremin ankommt. Befehle stehen als Rückfall im README des Projekts. Ausgang offen.
+<<<<<<< Updated upstream
 ||||||| Stash base
 =======
 - 2026-12-05: yazi-Sortierung pro Ordner (Plugin `ordner-sortierung` in
   `modules/upstream/home/yazi/default.nix`, Claude gebaut). Befund: `~/.config/yazi` war schon
   komplett von HM verwaltet, nur `keymap.toml.bak-2026-09-09` lag lose herum.
   Ordner + .bak hat Claude erledigt (User: "mach du"), `fr` macht User. Übung später nachholen.
+>>>>>>> Stashed changes
+||||||| Stash base
+=======
+- 2026-12-07: yazi.nvim (`<leader>-`, `<leader>_`) und `yazi-clip` (y kopiert auch ins System-Clipboard) von
+  Claude eingebaut (User: «dann installiere es»). Angebotene Übung «Plugin + Keymap selber eintragen» nicht
+  gemacht. Später nochmals: Keymap-Eintrag in nixvim nach Vorlage schreiben.
 >>>>>>> Stashed changes

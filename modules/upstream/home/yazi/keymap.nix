@@ -193,8 +193,11 @@
       }
       {
         on = "y";
-        run = "yank";
-        desc = "Yank selected files (copy)";
+        # MODIFIED 2026-12-07: y kopiert zusätzlich ins System-Clipboard
+        # (yazi-clip.nix im selben Ordner): ein einzelnes Bild als Bilddaten,
+        # sonst die Dateiliste. --orphan = läuft im Hintergrund, yazi wartet nicht.
+        run = ["shell --orphan -- yazi-clip %s" "yank"];
+        desc = "Yank selected files (copy), auch ins System-Clipboard";
       }
       {
         on = "x";
@@ -203,8 +206,10 @@
       }
       {
         on = "p";
-        run = "paste";
-        desc = "Paste yanked files";
+        # MODIFIED 2026-12-07: war `paste`. smart-paste fügt in den Ordner unter
+        # dem Cursor ein; steht der Cursor auf einer Datei, in den aktuellen Ordner.
+        run = "plugin smart-paste";
+        desc = "Einfügen (in den Ordner unter dem Cursor, sonst hier)";
       }
       {
         on = "P";
@@ -560,6 +565,28 @@
         on = ["i" "g"];
         run = "plugin what-size";
         desc = "Grösse von Auswahl/Ordner ausrechnen (what-size)";
+      }
+      # ADDED 2026-12-07: zoom, vcs-files, diff (smart-paste liegt oben auf `p`).
+      # `-` und `_` sind schon Symlink-Tasten, darum verkleinert `=`.
+      {
+        on = "+";
+        run = "plugin zoom 1";
+        desc = "Bildvorschau vergrössern (zoom)";
+      }
+      {
+        on = "=";
+        run = "plugin zoom -1";
+        desc = "Bildvorschau verkleinern (zoom)";
+      }
+      {
+        on = ["g" "s"];
+        run = "plugin vcs-files";
+        desc = "In git geänderte Dateien zeigen (vcs-files)";
+      }
+      {
+        on = ["c" "v"];
+        run = "plugin diff";
+        desc = "Auswahl mit Datei unter dem Cursor vergleichen, Patch ins Clipboard (diff)";
       }
       # ADDED 2026-11-19: toggle-pane + restore.
       {
