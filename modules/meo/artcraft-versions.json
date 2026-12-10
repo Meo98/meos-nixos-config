@@ -1,11 +1,11 @@
 {
   "photocraft": {
-    "version": "0.24.2",
-    "sha256": "1fc58dafa598d0ae0a94ee36f17dace501c386d805e4e684fc006cf18a35d25a"
+    "version": "0.24.5",
+    "sha256": "61d3b23aaddc0208bfcefbf06b837aefe1c6b67902ebb3659041ca6d282d600c"
   },
   "vectorcraft": {
-    "version": "0.25.2",
-    "sha256": "2a20e8d87f79cce96b26d1edef3e5eef44aafa5a687b5db42975dd4465dce539"
+    "version": "0.25.3",
+    "sha256": "de07b088d5645b5c79b7473f15841377c81ade4ae0186dc6c364a47cd9271744"
   },
   "designcraft": {
     "version": "0.22.0",
@@ -28,8 +28,8 @@
     "sha256": "8d92fda7d2f6d0c61cb753f025454197a5f4b6d0fe90fa6ce887fd2a0a7a5459"
   },
   "wordcraft": {
-    "version": "0.20.2",
-    "sha256": "d93a0786df18ccf1721329fb8f7ce6e8e5b55b69183030e2f807587cbea7f490"
+    "version": "0.21.0",
+    "sha256": "caeeab2eb38eb289b556670c565f792bad98ffe587dba045f7a7c281e107f863"
   },
   "gridcraft": {
     "version": "0.20.0",
@@ -48,12 +48,12 @@
     "sha256": "ff4123478f18e5a7e9d0678c1dd9131ede72868f2bfd4201e09b89be9c5c75ee"
   },
   "craft-anything": {
-    "version": "0.6.1",
-    "sha256": "7eadde1d74ab42cc838862fe3f831e3cf3c9fa6ba5e2bf04e2824bbc47146134"
+    "version": "0.7.0",
+    "sha256": "6271cb5260f93c0d1c8e8a78bbf6252347cf73f59e22734c8e1905e482655864"
   },
   "solidcraft": {
-    "version": "0.57.0",
-    "sha256": "52198bb1d9dcd5ab13494951ba69552eac452938552faea748c619dd3b04a85b",
+    "version": "0.60.1",
+    "sha256": "4bf864fb0924e36198235af93cfdd3be9c1bb93be161c20433a17dcbbf6255d5",
     "owner": "tangency-labs"
   }
 }

@@ -114,7 +114,11 @@
       # Terminal
       toggleterm = {
         enable = true;
-        settings = {direction = "";};
+        # MODIFIED 2026-12-10: Terminal unten statt als Popup ("float")
+        settings = {
+          direction = "horizontal";
+          size = 15;
+        };
       };
 
       # Diagnostics UI

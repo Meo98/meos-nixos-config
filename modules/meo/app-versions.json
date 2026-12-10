@@ -3,9 +3,9 @@
     "source": "github",
     "repo": "bambulab/BambuStudio",
     "asset": "^BambuStudio_ubu(ntu)?24(\\.04)?-v[0-9.]+-[0-9]+\\.AppImage$",
-    "version": "02.09.02.62",
-    "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/BambuStudio_ubu24-v02.09.02.62-20261124164959.AppImage",
-    "hash": "sha256-AanSUXnfZJXss9QCYoIysxoQz/H4mR8FKYg4Ot9oDuo="
+    "version": "02.09.02.65",
+    "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/BambuStudio_ubuntu24.04-v02.09.02.65-20261208142859.AppImage",
+    "hash": "sha256-epT+1ehRFX3W7BiHenZX3W1kByhMWSc20xRFVe1bwEw="
   },
   "jlcone": {
     "source": "electron",
