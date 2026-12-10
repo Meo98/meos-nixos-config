@@ -114,7 +114,7 @@
       # Terminal
       toggleterm = {
         enable = true;
-        settings = {direction = "float";};
+        settings = {direction = "";};
       };
 
       # Diagnostics UI
