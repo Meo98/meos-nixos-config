@@ -25,7 +25,8 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
 
 - `!`-Präfix: gilt nur im Claude-Prompt; im zsh-Terminal heisst `! befehl` «Ergebnis umkehren»
   und bricht `&&`-Ketten ab (passiert am 29.10. und 05.11.).
-- Gerätenamen aus `lsblk` ablesen statt Platzhalter tippen (27.10.).
+- Platzhalter in Befehlen ersetzen statt wörtlich tippen: `/dev/sdX1` (27.10.), `<user>` (08.12.).
+  Gerätenamen aus `lsblk` ablesen; `<...>` liest bash als Umleitung.
 
 ## Log
 
@@ -342,3 +343,10 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
   Claude eingebaut (User: «dann installiere es»). Angebotene Übung «Plugin + Keymap selber eintragen» nicht
   gemacht. Später nochmals: Keymap-Eintrag in nixvim nach Vorlage schreiben.
 >>>>>>> Stashed changes
+- 2026-12-07: Exponat «Fallenlassen» (11953): Zip entpackt, ESP32 ausgelesen, Firmware nach Projekt-Template neu
+  geschrieben, Relais zum Messen eingeschaltet (Claude, User: «kannst du …»), ohne Übung. User misst selbst am
+  Relais. Später anbieten: neue Firmware selbst mit `mpremote` aufspielen und die `state:`-Zeilen mitlesen.
+- 2026-12-08: Technorama, PC «Der digitalisierte Mensch» über den EtCetera-Raspi neu gestartet.
+  User hat alles selber im Raspi-Terminal getippt (ping, Portcheck, `grep` in `.bash_history`,
+  `ssh … 'sudo reboot'`, `uptime; docker ps`) und den Ping-Unterbruch richtig als Neustart gedeutet.
+  Einziger Stolperer: `<user>` wörtlich getippt. Neu gesehen: `ssh host 'befehl'`, `/dev/tcp`, `ssh -J`.
