@@ -372,3 +372,6 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
   Gute Rückfrage vom User: «ist Aufwand/Risiko mit zwei Platten nicht kleiner?» — stimmte, Plan geändert.
   Formatieren und Umzug von `/home` hat Claude per Skript gemacht («mach du», wollte nichts falsch machen);
   User hat nur `sudo bash …` gestartet. Übung «Gerätenamen aus `lsblk` ablesen» bleibt offen.
+- 2026-12-11 (Nachtrag): Umbau fertig. User hat GParted vom Live-Stick selbst bedient (Partition gelöscht,
+  zwei verschoben, nach schriftlicher Anleitung auf dem Handy); nur das Vergrössern nach rechts fehlte.
+  Gute Gegenfragen: «warum nicht über die zweite Platte booten?» und «schadet Verschieben der SSD?».
