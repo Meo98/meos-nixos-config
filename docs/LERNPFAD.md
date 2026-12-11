@@ -368,3 +368,7 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
   Verständnisfrage: Warum findet `python` das Paket PySide6 nur innerhalb von `nix develop`?
   Nachtrag: selbst gestartet; Stolperer: drei Zeilen auf einmal eingefügt, `nix develop` öffnet eine neue Shell
   und `python …` wartete in der alten (erklärt, `-c` gezeigt). SD-Karte für Pi 3B hat Claude vorbereitet («kannst du»).
+- 2026-12-11: Zweite SSD (980 PRO) in meo-work eingebaut (User, inkl. Slot-Prüfung: Slot 1 nur 2242).
+  Gute Rückfrage vom User: «ist Aufwand/Risiko mit zwei Platten nicht kleiner?» — stimmte, Plan geändert.
+  Formatieren und Umzug von `/home` hat Claude per Skript gemacht («mach du», wollte nichts falsch machen);
+  User hat nur `sudo bash …` gestartet. Übung «Gerätenamen aus `lsblk` ablesen» bleibt offen.

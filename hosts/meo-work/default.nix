@@ -2,6 +2,7 @@
   imports = [
     ./hardware.nix
     ./daten.nix # ADDED 2026-10-06: /daten-Partition (ex Windows-Dual-Boot), nur meo-work
+    ./home-ssd.nix # ADDED 2026-12-11: /home auf der zweiten SSD (980 PRO), nur meo-work
     ./host-packages.nix
     ../../modules/meo/kanata.nix
     ../../modules/meo/lock-before-sleep.nix

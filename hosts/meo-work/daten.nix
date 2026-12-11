@@ -25,12 +25,17 @@
 # in die Cloud.
 { ... }:
 {
+  # 2026-12-11: /daten liegt nicht mehr auf einer eigenen Partition, sondern als
+  # Ordner /home/daten auf der zweiten SSD (980 PRO, siehe home-ssd.nix). Die
+  # alte Partition p1 (UUID cd014ae2-…) wurde danach geloescht und ihr Platz
+  # per GParted an / gegeben; der Kopf dieser Datei beschreibt nur noch die
+  # Vorgeschichte. Bind-Mount statt Symlink, damit der Pfad /daten ueberall
+  # gleich bleibt (Syncthing, ~/win-rescue, Skripte).
+  # nofail: der Boot darf nicht an /daten scheitern — reine Nutzdaten.
   fileSystems."/daten" = {
-    device = "/dev/disk/by-uuid/cd014ae2-4dfd-4967-996f-9ccdcca178d8";
-    fsType = "ext4";
-    # noatime wie auf /. nofail: der Boot darf nicht an einer fehlenden
-    # Daten-Partition scheitern — reine Nutzdaten, nichts Systemrelevantes.
-    options = [ "noatime" "nofail" ];
+    device = "/home/daten";
+    fsType = "none";
+    options = [ "bind" "nofail" "x-systemd.requires-mounts-for=/home" ];
   };
 
   # 2026-10-28: Syncthing-Ordner handy-fotos (modules/upstream/core/syncthing.nix)
