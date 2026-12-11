@@ -350,3 +350,21 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
   User hat alles selber im Raspi-Terminal getippt (ping, Portcheck, `grep` in `.bash_history`,
   `ssh … 'sudo reboot'`, `uptime; docker ps`) und den Ping-Unterbruch richtig als Neustart gedeutet.
   Einziger Stolperer: `<user>` wörtlich getippt. Neu gesehen: `ssh host 'befehl'`, `/dev/tcp`, `ssh -J`.
+- 2026-12-10: Exponat «Fallenlassen»: User hat selbst einen Optokoppler PC817 eingebaut, gemessen (1,2 V über der
+  LED) und nach dem Schema Pin 3/4 getauscht, Relais schaltet. `mpremote` selbst benutzt (REPL, `run`, `cp -r`);
+  Stolperer: Pfade bei `cp` vergessen, REPL hielt den Port, mehrzeiliges Einfügen in die REPL, `MPUploadAll` aus
+  dem falschen Ordner. Spickzettel zweimal verlangt, sitzt noch nicht. nixvim: `direction` von toggleterm selbst
+  geändert, dabei zweimal etwas verloren (`signature = {` gelöscht, Wert leer gelassen), `git diff` vor `fr` nicht
+  angeschaut; am Ende «kannst du das schnell machen». Später nochmals: eine Zeile in nixvim ändern und den Diff
+  vor `fr` selbst prüfen. `fu` scheiterte an voller Platte und `wayprompt` (beides von Claude behoben).
+  Nachtrag: PC817 war zu schwach (User fand es selbst durch Überbrücken von Pin 3/4), nach Schema selbst auf
+  BTS117 umgebaut, lief auf Anhieb. Wollte das Relais im Code invertieren; nach dem Mitschnitt der Zustände
+  selbst entschieden, es zurückzustellen. Firmware aufräumen und hochladen: Claude («kannst du»).
+- 2026-12-11: Exponat «Musikalisches Würfelspiel» (10296): Windows-Programm (.NET) zurückübersetzt und als
+  Linux-Fassung neu geschrieben (Python, Qt, FluidSynth; Claude, User: «kannst du … umprogrammieren»), ohne Übung
+  am Code. User hat das Zielgerät selbst entschieden (Pi 5 statt Zero, nach Vergleich). **Mini-Aufgabe (Stufe 1,
+  zweite Begegnung mit `nix develop` nach dem 05.11.):** im Projektordner `nix develop path:.`, dann
+  `python -m wuerfelspiel --fenster`, einmal durchspielen; danach in `einstellungen.ini` das Instrument ändern.
+  Verständnisfrage: Warum findet `python` das Paket PySide6 nur innerhalb von `nix develop`?
+  Nachtrag: selbst gestartet; Stolperer: drei Zeilen auf einmal eingefügt, `nix develop` öffnet eine neue Shell
+  und `python …` wartete in der alten (erklärt, `-c` gezeigt). SD-Karte für Pi 3B hat Claude vorbereitet («kannst du»).
