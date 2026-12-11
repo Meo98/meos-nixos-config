@@ -1,7 +1,7 @@
 {
   "photocraft": {
-    "version": "0.24.5",
-    "sha256": "61d3b23aaddc0208bfcefbf06b837aefe1c6b67902ebb3659041ca6d282d600c"
+    "version": "0.24.6",
+    "sha256": "997155e6c0eeec84b90011f5d2e409414d730b9e62dc17b203ffb18edcb899fa"
   },
   "vectorcraft": {
     "version": "0.25.3",
@@ -52,8 +52,8 @@
     "sha256": "6271cb5260f93c0d1c8e8a78bbf6252347cf73f59e22734c8e1905e482655864"
   },
   "solidcraft": {
-    "version": "0.60.1",
-    "sha256": "4bf864fb0924e36198235af93cfdd3be9c1bb93be161c20433a17dcbbf6255d5",
+    "version": "0.61.0",
+    "sha256": "5d64033646edbf94a2cee46cd5e9a68e06afd32901d1cac5a74e65c4622b04b2",
     "owner": "tangency-labs"
   }
 }
