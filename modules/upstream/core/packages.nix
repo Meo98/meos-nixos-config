@@ -138,6 +138,7 @@ in {
       ripgrep # Improved Grep
       headroom # MODIFIED: Kontext-Kompression für Claude Code (Plugin headroom@headroom-marketplace ruft `headroom init hook ensure`; Proxy bleibt bewusst aus)
       rtk # MODIFIED: Rust Token Killer, kürzt Befehlsausgaben für Claude Code (Plugin rtk@pleaseai ruft die Binary blank auf)
+      scrcpy # MODIFIED: Handy-Bildschirm und einzelne Handy-Apps als Fenster (braucht adb)
       socat # Needed For Screenshots
       unrar # Tool For Handling .rar Files
       unzip # Tool For Handling .zip Files

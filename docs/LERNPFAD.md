@@ -368,6 +368,13 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
   Verständnisfrage: Warum findet `python` das Paket PySide6 nur innerhalb von `nix develop`?
   Nachtrag: selbst gestartet; Stolperer: drei Zeilen auf einmal eingefügt, `nix develop` öffnet eine neue Shell
   und `python …` wartete in der alten (erklärt, `-c` gezeigt). SD-Karte für Pi 3B hat Claude vorbereitet («kannst du»).
+  Später: Entscheid für den Exponat-PC mit Linux Mint; Installationsstick hat Claude gebaut und in virtuellen
+  Maschinen geprüft. Offene Mini-Aufgabe (Stufe 1, «Gerätenamen aus `lsblk` ablesen» wackelt seit 27.10.): Abbild
+  selbst mit `sudo dd` auf den Stick schreiben, Gerät vorher mit `lsblk` bestimmen.
+  Erledigt 14.12.: `lsblk` selbst gelesen, `sudo dd` und `cmp` selbst getippt (Befehl vorgegeben, Hinweis 3). Falle
+  gelernt: `if=~/…` ersetzt zsh nicht, `$HOME` schon.
+  Am Exponat-PC selbst vom Stick installiert; Touch-Fehlersuche mitgemacht (gezählte Tipps gegen Controller-Mitschnitt),
+  eigene Vermutung «Folie abgenutzt» war richtig.
 - 2026-12-11: Zweite SSD (980 PRO) in meo-work eingebaut (User, inkl. Slot-Prüfung: Slot 1 nur 2242).
   Gute Rückfrage vom User: «ist Aufwand/Risiko mit zwei Platten nicht kleiner?» — stimmte, Plan geändert.
   Formatieren und Umzug von `/home` hat Claude per Skript gemacht («mach du», wollte nichts falsch machen);
