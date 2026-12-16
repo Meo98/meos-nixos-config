@@ -4,16 +4,16 @@
     "sha256": "997155e6c0eeec84b90011f5d2e409414d730b9e62dc17b203ffb18edcb899fa"
   },
   "vectorcraft": {
-    "version": "0.25.3",
-    "sha256": "de07b088d5645b5c79b7473f15841377c81ade4ae0186dc6c364a47cd9271744"
+    "version": "0.26.0",
+    "sha256": "91aafaa78d57a5bf69d249981e6bb2ab3c0e4796fe278945694ab2cdf649c558"
   },
   "designcraft": {
     "version": "0.22.0",
     "sha256": "f848d467e462c408dcab166d70f4c1b4a847cc0d2975e593441f03d752a7efa4"
   },
   "lightcraft": {
-    "version": "0.22.0",
-    "sha256": "ffcc2c93c821a49aea5daf3fe16e4925055d051889822e58ab115aee1aa381d3"
+    "version": "0.23.0",
+    "sha256": "3ff667803365f92868a20ca3ae9f71fbb3de51c36f677cf62eea96bfde123606"
   },
   "filmcraft": {
     "version": "0.21.1",
@@ -52,8 +52,8 @@
     "sha256": "6271cb5260f93c0d1c8e8a78bbf6252347cf73f59e22734c8e1905e482655864"
   },
   "solidcraft": {
-    "version": "0.61.0",
-    "sha256": "5d64033646edbf94a2cee46cd5e9a68e06afd32901d1cac5a74e65c4622b04b2",
+    "version": "0.66.0",
+    "sha256": "48fee70cdc127a741919b9ff8473a76ea4aef027f4d56b561b63bc6ae08a5db1",
     "owner": "tangency-labs"
   }
 }

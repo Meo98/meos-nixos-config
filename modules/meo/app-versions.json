@@ -19,8 +19,8 @@
     "source": "github",
     "repo": "OrcaSlicer/OrcaSlicer",
     "asset": "^OrcaSlicer_Linux_AppImage_Ubuntu2404_V[0-9.]+\\.AppImage$",
-    "version": "2.5.3",
-    "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage",
-    "hash": "sha256-nyZ76w1iZNAybIiGFtKlqBRhrLhH3hxEpaMXizBJuJo="
+    "version": "2.5.4",
+    "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.4/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.4.AppImage",
+    "hash": "sha256-rqhsVzkEDOwGSp45tg7TrC6qnolV0vWnKi3AIcuR9ZQ="
   }
 }
