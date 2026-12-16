@@ -41,6 +41,7 @@ in {
     [
       ./env.nix
       ./input.nix
+      ./cursor.nix
       ./outputs.nix
       ./layout.nix
       ./binds-nav.nix
