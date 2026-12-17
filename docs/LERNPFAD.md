@@ -382,3 +382,7 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
 - 2026-12-11 (Nachtrag): Umbau fertig. User hat GParted vom Live-Stick selbst bedient (Partition gelöscht,
   zwei verschoben, nach schriftlicher Anleitung auf dem Handy); nur das Vergrössern nach rechts fehlte.
   Gute Gegenfragen: «warum nicht über die zweite Platte booten?» und «schadet Verschieben der SSD?».
+- 2026-12-15: scrcpy (Handy-Apps als Fenster). User hat Wireless Debugging am Handy selbst eingeschaltet und
+  den Rechner erlaubt; richtige Vermutung «das Handy ist ja schon über Tailscale drin». Paket eintragen und
+  Modul `handy-apps.nix` hat Claude gemacht («mach du»). Verständnisfrage «warum reicht `nix shell` zum
+  Testen?» blieb unbeantwortet → nächstes Mal nochmals stellen.

@@ -23,6 +23,7 @@
     ./notizen-bom.nix
     ./notizen-woche.nix
     ./pat-manager.nix
+    ./handy-apps.nix
     ./technorama-fonts.nix
     ./artcraft-mime.nix
     ./werdegang.nix
