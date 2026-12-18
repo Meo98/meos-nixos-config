@@ -44,16 +44,16 @@
     "sha256": "26844a28fb90a0491b9d170a9d42c102f75be2d23341309b667a1fd45cef6210"
   },
   "cadcraft": {
-    "version": "0.21.0",
-    "sha256": "ff4123478f18e5a7e9d0678c1dd9131ede72868f2bfd4201e09b89be9c5c75ee"
+    "version": "0.22.1",
+    "sha256": "29bb67253e8ca5e07b608455a26ea62a92d6a3ef1dfa00711d3669ee6b4ac8fb"
   },
   "craft-anything": {
     "version": "0.7.0",
     "sha256": "6271cb5260f93c0d1c8e8a78bbf6252347cf73f59e22734c8e1905e482655864"
   },
   "solidcraft": {
-    "version": "0.66.0",
-    "sha256": "48fee70cdc127a741919b9ff8473a76ea4aef027f4d56b561b63bc6ae08a5db1",
+    "version": "0.67.1",
+    "sha256": "665fadb9f3db1bf20acdd95ae1978c9fde9329ef0ebf78ce617775604de4f77f",
     "owner": "tangency-labs"
   }
 }
