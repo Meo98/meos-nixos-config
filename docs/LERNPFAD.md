@@ -386,3 +386,10 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
   den Rechner erlaubt; richtige Vermutung «das Handy ist ja schon über Tailscale drin». Paket eintragen und
   Modul `handy-apps.nix` hat Claude gemacht («mach du»). Verständnisfrage «warum reicht `nix shell` zum
   Testen?» blieb unbeantwortet → nächstes Mal nochmals stellen.
+- 2026-12-17: PdfCraft ruckelt beim Scrollen mit der Charybdis (meo-work). Claude: Ursache im Quelltext
+  eingegrenzt (Hi-Res-Scroll trifft die Mausrad-Glättung, Faktor bis 6×). **Mini-Aufgabe (Stufe 1, Gegenprobe
+  mit einer Variablen):** in PdfCraft Preferences ▸ Animation effects auf «Off» stellen und mit Kugel und
+  Trackpad vergleichen. Gemacht (18.12.): ruckelt weiter, auch per USB → zwei Hypothesen von Claude widerlegt.
+  User hat zweimal mit `wev` mitgemessen (Kugel/Trackpad) und das Ruckeln als «springt in Stufen» beschrieben.
+  Ursache danach im Code gefunden: PdfCraft (winit/SCTK) spricht nur wl_seat v7, niri meldet Hi-Res-Schritte
+  dann als ganze Rasten → 100-Punkte-Sprünge zwischen feinen Schritten. Lehre für Claude: zuerst messen.
