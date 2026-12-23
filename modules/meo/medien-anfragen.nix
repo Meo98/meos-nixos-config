@@ -8,7 +8,7 @@
   #
   # Alle Weboberflächen hören auf meo; nur Seerr geht zusätzlich ins Tailnet,
   # damit das Handy Wünsche schicken kann. Der Rest bleibt auf localhost:
-  #   Seerr 5055, Sonarr 8989, Radarr 7878, Prowlarr 9696.
+  #   Seerr 5055 (Tailnet 8921), Sonarr 8989, Radarr 7878, Prowlarr 9696.
   medien = "/srv/medien";
   decypharrMount = "/srv/decypharr";
   # Fest, weil der Decypharr-Container die Zahl als PGID braucht
@@ -88,13 +88,25 @@ in {
     ];
   };
 
+  # Stirbt der Container, bleibt sein FUSE-Mount tot hängen ("transport endpoint
+  # is not connected"); Docker scheitert dann mit "mkdir /srv/decypharr: file
+  # exists". Darum vor dem Start und nach dem Stopp still aushängen.
+  systemd.services.docker-decypharr = let
+    aushaengen = "/run/wrappers/bin/fusermount3 -uz ${decypharrMount} || true";
+  in {
+    preStart = aushaengen;
+    postStop = aushaengen;
+  };
+
   # Jellyfin erst starten, wenn der TorBox-Mount von Decypharr da sein kann.
   systemd.services.jellyfin = {
     wants = ["docker-decypharr.service"];
     after = ["docker-decypharr.service"];
   };
 
-  # Seerr übers Tailnet: https://<host>.tailec8a46.ts.net:5055
+  # Seerr übers Tailnet: https://<host>.tailec8a46.ts.net:8921
+  # NICHT 5055: tailscale serve belegt den Port auf der Tailnet-Adresse selbst,
+  # Seerr hört auf allen Adressen -> EADDRINUSE (passiert am 23.12.).
   systemd.services.seerr-tailscale-serve = {
     description = "Seerr: HTTPS über tailscale serve";
     wantedBy = ["multi-user.target"];
@@ -105,7 +117,8 @@ in {
       RemainAfterExit = true;
     };
     script = ''
-      ${config.services.tailscale.package}/bin/tailscale serve --bg --https=5055 http://127.0.0.1:${toString config.services.seerr.port}
+      ${config.services.tailscale.package}/bin/tailscale serve --https=5055 off || true
+      ${config.services.tailscale.package}/bin/tailscale serve --bg --https=8921 http://127.0.0.1:${toString config.services.seerr.port}
     '';
   };
 }
