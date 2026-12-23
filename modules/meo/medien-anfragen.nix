@@ -8,7 +8,7 @@
   #
   # Alle Weboberflächen hören auf meo; nur Seerr geht zusätzlich ins Tailnet,
   # damit das Handy Wünsche schicken kann. Der Rest bleibt auf localhost:
-  #   Seerr 5055 (Tailnet 8921), Sonarr 8989, Radarr 7878, Prowlarr 9696.
+  #   Seerr 5055 (Tailnet 8921), Audiobookshelf 13378 (Tailnet 8922), Sonarr 8989, Radarr 7878, Prowlarr 9696.
   medien = "/srv/medien";
   decypharrMount = "/srv/decypharr";
   # Fest, weil der Decypharr-Container die Zahl als PGID braucht
@@ -32,6 +32,18 @@ in {
   services.radarr = nurLokal;
   services.prowlarr = nurLokal;
 
+  # Bücher + Hörbücher: Audiobookshelf (eigene Apps, Fortschritt pro Gerät
+  # synchron, liest auch EPUB). Jellyfin kann das nur schlecht. Kein Readarr:
+  # Projekt seit 2025 eingestellt, Metadaten-Server tot. Dateien kommen von Hand
+  # nach ${medien}/{buecher,hoerbuecher}; Ordner pro Buch, bei Hörbüchern
+  # Autor/Titel/*.mp3|m4b.
+  services.audiobookshelf = {
+    enable = true;
+    host = "127.0.0.1";
+    port = 13378;
+    group = "medien";
+  };
+
   # Gemeinsame Gruppe: Sonarr/Radarr legen Ordner an, Jellyfin liest sie.
   users.groups.medien.gid = medienGid;
   users.users.sonarr.extraGroups = ["medien"];
@@ -44,6 +56,8 @@ in {
     "d ${medien}/filme 2775 root medien - -"
     "d ${medien}/serien 2775 root medien - -"
     "d ${medien}/downloads 2775 root medien - -"
+    "d ${medien}/buecher 2775 root medien - -"
+    "d ${medien}/hoerbuecher 2775 root medien - -"
     # rclone im Container (UID 1000) muss hier einhängen dürfen.
     "d ${decypharrMount} 0755 1000 ${toString medienGid} - -"
     "d /var/lib/decypharr 0700 root root - -"
@@ -102,6 +116,21 @@ in {
   systemd.services.jellyfin = {
     wants = ["docker-decypharr.service"];
     after = ["docker-decypharr.service"];
+  };
+
+  # Audiobookshelf übers Tailnet (Handy-App): https://<host>.tailec8a46.ts.net:8922
+  systemd.services.audiobookshelf-tailscale-serve = {
+    description = "Audiobookshelf: HTTPS über tailscale serve";
+    wantedBy = ["multi-user.target"];
+    after = ["tailscaled.service" "audiobookshelf.service"];
+    wants = ["tailscaled.service"];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      ${config.services.tailscale.package}/bin/tailscale serve --bg --https=8922 http://127.0.0.1:${toString config.services.audiobookshelf.port}
+    '';
   };
 
   # Seerr übers Tailnet: https://<host>.tailec8a46.ts.net:8921
