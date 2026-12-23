@@ -14,11 +14,23 @@
   # Fest, weil der Decypharr-Container die Zahl als PGID braucht
   # (976 = was NixOS beim ersten Anlegen vergeben hat).
   medienGid = 976;
+
+  nurLokal = {
+    enable = true;
+    settings = {
+      server.bindaddress = "127.0.0.1";
+      auth.method = "External";
+    };
+  };
 in {
   services.seerr.enable = true;
-  services.sonarr.enable = true;
-  services.radarr.enable = true;
-  services.prowlarr.enable = true;
+  # Sonarr, Radarr, Prowlarr: gleiche Grundeinstellung, darum eine Funktion.
+  # Nur auf 127.0.0.1 -> nur meo selbst kommt dran, also ohne eigenes Login
+  # ("External" = Anmeldung übernimmt jemand anders; hier: niemand nötig).
+  # Landet als Umgebungsvariablen (SONARR__AUTH__METHOD …) im Dienst.
+  services.sonarr = nurLokal;
+  services.radarr = nurLokal;
+  services.prowlarr = nurLokal;
 
   # Gemeinsame Gruppe: Sonarr/Radarr legen Ordner an, Jellyfin liest sie.
   users.groups.medien.gid = medienGid;
