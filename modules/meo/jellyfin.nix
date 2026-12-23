@@ -28,6 +28,9 @@
 in {
   services.jellyfin.enable = true;
 
+  # rclone auch im PATH, für `sudo rclone config …` und zum Nachschauen.
+  environment.systemPackages = [pkgs.rclone];
+
   systemd.services.torbox-mount = {
     description = "TorBox-WebDAV nach ${mountPunkt} einhängen (rclone)";
     wantedBy = ["multi-user.target"];

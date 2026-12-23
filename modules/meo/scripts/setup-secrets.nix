@@ -126,6 +126,27 @@ pkgs.writeShellScriptBin "setup-secrets" ''
     ERRORS="$ERRORS\n  - \"FritzBox Claude\" (Username + Password des FritzBox-Benutzers für Claude)"
   fi
 
+  # --- TorBox: rclone-Zugang für den Jellyfin-Mount (modules/meo/jellyfin.nix) ---
+  # Liegt unter /var/lib (root-Dienst), darum sudo. Key nur über stdin an
+  # `rclone obscure -`, damit er nicht in der Prozessliste auftaucht.
+  # Nur auf Hosts mit dem Dienst (meo); sonst still überspringen.
+  TORBOX_KEY=$(get_password "Torbox-Api")
+  if [ -z "$TORBOX_KEY" ]; then
+    # Falls als sichere Notiz statt als Login abgelegt
+    TORBOX_KEY=$(printf '%s' "$ITEMS" | $JQ -r --arg n "Torbox-Api" \
+      '.[] | select(.name == $n) | .notes // ""' | head -n1)
+  fi
+  if [ -n "$TORBOX_KEY" ] && systemctl cat torbox-mount.service >/dev/null 2>&1; then
+    TB_PASS=$(printf '%s' "$TORBOX_KEY" | ${pkgs.rclone}/bin/rclone obscure -)
+    sudo install -d -m 0700 /var/lib/torbox-geheim
+    printf '[torbox]\ntype = webdav\nurl = https://webdav.torbox.app\nvendor = other\nuser = torbox\npass = %s\n' "$TB_PASS" \
+      | sudo ${pkgs.coreutils}/bin/install -m 0600 /dev/stdin /var/lib/torbox-geheim/rclone.conf
+    sudo systemctl restart torbox-mount.service
+    echo "  TorBox-Zugang → /var/lib/torbox-geheim/rclone.conf (Mount neu gestartet)"
+  elif [ -z "$TORBOX_KEY" ]; then
+    ERRORS="$ERRORS\n  - \"Torbox-Api\" (Password = API-Key von torbox.app/settings)"
+  fi
+
   # --- Write shell secrets file ---
   {
     echo "# Local secrets – managed by setup-secrets, do not commit"

@@ -1,0 +1,75 @@
+{config, ...}: let
+  # Anfrage-Kette für Jellyfin (2026-12-23, Probelauf auf meo, siehe jellyfin.nix).
+  #
+  #   Seerr (Wunschliste, Trending, "anfordern")
+  #     -> Sonarr (Serien) / Radarr (Filme), Suche über Prowlarr
+  #     -> Decypharr (gibt sich als qBittorrent aus, schickt an TorBox)
+  #     -> Symlinks unter ${medien}/{filme,serien} -> Jellyfin-Bibliothek
+  #
+  # Alle Weboberflächen hören auf meo; nur Seerr geht zusätzlich ins Tailnet,
+  # damit das Handy Wünsche schicken kann. Der Rest bleibt auf localhost:
+  #   Seerr 5055, Sonarr 8989, Radarr 7878, Prowlarr 9696.
+  medien = "/srv/medien";
+  decypharrMount = "/srv/decypharr";
+in {
+  services.seerr.enable = true;
+  services.sonarr.enable = true;
+  services.radarr.enable = true;
+  services.prowlarr.enable = true;
+
+  # Gemeinsame Gruppe: Sonarr/Radarr legen Ordner an, Jellyfin liest sie.
+  users.groups.medien = {};
+  users.users.sonarr.extraGroups = ["medien"];
+  users.users.radarr.extraGroups = ["medien"];
+  users.users.jellyfin.extraGroups = ["medien"];
+
+  # 2775: Gruppe "medien" erbt sich auf alles darunter (setgid).
+  systemd.tmpfiles.rules = [
+    "d ${medien} 2775 root medien - -"
+    "d ${medien}/filme 2775 root medien - -"
+    "d ${medien}/serien 2775 root medien - -"
+    "d ${medien}/downloads 2775 root medien - -"
+    "d ${decypharrMount} 0755 root root - -"
+    "d /var/lib/decypharr 0700 root root - -"
+  ];
+
+  # Decypharr (nicht in nixpkgs, darum Container). Gibt sich für Sonarr/Radarr
+  # als qBittorrent aus (localhost:8282, Benutzer = Arr-URL, Passwort = Arr-API-Key),
+  # schickt Wünsche an TorBox und hängt TorBox selbst unter ${decypharrMount} ein.
+  # Die fertigen "Downloads" sind Symlinks in ${medien}/downloads, die dorthin zeigen.
+  # Darum gleiche Pfade innen wie aussen, sonst zeigen die Symlinks ins Leere.
+  # TorBox-API-Key und Mount-Art (rclone, Pfad ${decypharrMount}) im Web-Assistenten
+  # auf http://localhost:8282 eintragen; landet in /var/lib/decypharr/config.json.
+  # Podman ist auf meo bewusst aus, Docker läuft schon.
+  virtualisation.oci-containers.backend = "docker";
+  virtualisation.oci-containers.containers.decypharr = {
+    image = "cy01/blackhole:v2.7.2";
+    ports = ["127.0.0.1:8282:8282"];
+    volumes = [
+      "/var/lib/decypharr:/app"
+      # rshared: der FUSE-Mount im Container wird auch auf dem Host sichtbar.
+      "${decypharrMount}:${decypharrMount}:rshared"
+      "${medien}:${medien}"
+    ];
+    extraOptions = [
+      "--device=/dev/fuse"
+      "--cap-add=SYS_ADMIN"
+      "--security-opt=apparmor=unconfined"
+    ];
+  };
+
+  # Seerr übers Tailnet: https://<host>.tailec8a46.ts.net:5055
+  systemd.services.seerr-tailscale-serve = {
+    description = "Seerr: HTTPS über tailscale serve";
+    wantedBy = ["multi-user.target"];
+    after = ["tailscaled.service" "seerr.service"];
+    wants = ["tailscaled.service"];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      ${config.services.tailscale.package}/bin/tailscale serve --bg --https=5055 http://127.0.0.1:${toString config.services.seerr.port}
+    '';
+  };
+}
