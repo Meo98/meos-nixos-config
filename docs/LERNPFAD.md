@@ -393,3 +393,8 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
   User hat zweimal mit `wev` mitgemessen (Kugel/Trackpad) und das Ruckeln als «springt in Stufen» beschrieben.
   Ursache danach im Code gefunden: PdfCraft (winit/SCTK) spricht nur wl_seat v7, niri meldet Hi-Res-Schritte
   dann als ganze Rasten → 100-Punkte-Sprünge zwischen feinen Schritten. Lehre für Claude: zuerst messen.
+- 2026-12-23: Media Widget v0.5.0–0.5.3, Store-Einreichung. User hat selbst: Konten bei Codeberg, GitLab
+  und Liberapay angelegt (inkl. PayPal-Anbindung), die IzzyOnDroid-Anfrage auf Codeberg ausgefüllt und
+  abgeschickt, und `glab auth login` im eigenen Terminal gemacht (bewusst nicht im Chat, wegen Token).
+  Rest «mach du» (Code, Releases, F-Droid-MR per glab). Gute Rückfrage: «kann man Uploads automatisieren?»
+  → führte zum Verzicht auf Uptodown/APKPure. Keine Übung im engeren Sinn.
