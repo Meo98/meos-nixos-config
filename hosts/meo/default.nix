@@ -14,6 +14,7 @@
     ../../modules/meo/claude-werdegang-hook.nix # Werdegang nach Claude-Sitzungen (2026-10-29)
     # Matrix-Probelauf (2026-10-28), zieht später auf meo-server um
     ../../modules/meo/matrix.nix
+    ../../modules/meo/jellyfin.nix
   ];
 
   # Add our custom home-manager modules on top of modules/upstream/home/.

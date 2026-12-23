@@ -398,3 +398,6 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
   abgeschickt, und `glab auth login` im eigenen Terminal gemacht (bewusst nicht im Chat, wegen Token).
   Rest «mach du» (Code, Releases, F-Droid-MR per glab). Gute Rückfrage: «kann man Uploads automatisieren?»
   → führte zum Verzicht auf Uptodown/APKPure. Keine Übung im engeren Sinn.
+- 2026-12-23: Gridfinity-Projekt (`~/Dokumente/Private/gridfinity`), Box + Trennkarten in SolidCraft von
+  Claude gebaut. **Offene Übung (Stufe 1):** in `karten.sc` den Parameter `Text_3` ändern und die Karte
+  neu exportieren (GUI oder `solidcraft-cli run --in karten.sc --param …`). Hinweisstufe 1 gegeben.
