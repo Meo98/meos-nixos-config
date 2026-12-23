@@ -123,6 +123,15 @@
     solidcraft # Parametrisches 3D-CAD (tangency-labs); Paket + Auto-Update in modules/meo/artcraft.nix
     cadcraft # AutoCAD-Pendant: 2D-CAD / technisches Zeichnen
     craft-anything # Reverse-Engineering-Werkbank: Software analysieren + per Coding-Agent nachbauen
+    # ADDED 2026-12-23: restliche Craft-Apps (siehe modules/meo/artcraft.nix)
+    figcraft # Figma-Pendant: Interface-Design und Prototypen
+    anicraft # Animate-Pendant: 2D-Animation
+    texturecraft # Substance-Painter-Pendant: 3D-Texturen malen
+    materialcraft # Substance-Designer-Pendant: Materialien aus Knoten
+    fontcraft # Schriftverwaltung der Craft-Apps
+    stencilcraft # Schneidplotter-Vorbereitung (sehr frueh)
+    pcbcraft # Elektronik-CAD (tangency-labs), KiCad-kompatibel
+    fieldcraft # Simulation Struktur/Waerme/Stroemung (tangency-labs)
     vulkan-tools # Diagnose-Tools für die Vulkan-Grafik-Schnittstelle (z.B. vulkaninfo)
     mesa-demos # Enthält Tools wie glxinfo, um die GPU-Beschleunigung zu prüfen
     gamescope # Micro-Compositor von Valve für stabileres Gaming und Upscaling

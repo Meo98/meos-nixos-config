@@ -118,4 +118,60 @@ in {
     connect = "--connect 127.0.0.1:7983";
     mcpArgs = ''--allow-path "$HOME/Dokumente"'';
   };
+
+  # ADDED 2026-12-23: restliche Craft-Apps (Pakete in artcraft.nix). Flags
+  # gelesen aus `<app>-cli mcp --help` der Versionen in artcraft-versions.json.
+  # fontcraft fehlt hier bewusst: das AppImage bringt kein `fontcraft-cli` mit.
+  #
+  # figcraft / texturecraft / materialcraft: der MCP-Server findet das offene
+  # Fenster selbst (in der App: AI Agents > "Let AI agents use this window"),
+  # --bridge/--attach gelten als veraltet -> kein Control-Port. Ohne Fenster
+  # arbeitet er headless und darf nur in den genannten Ordnern lesen/schreiben.
+  figcraft = {
+    port = null;
+    launchArgs = null;
+    connect = null;
+    mcpArgs = ''--automation-read-root "$HOME/Dokumente" --automation-write-root "$HOME/Dokumente"'';
+  };
+  texturecraft = {
+    port = null;
+    launchArgs = null;
+    connect = null;
+    mcpArgs = ''--read-root "$HOME/Dokumente" --write-root "$HOME/Dokumente"'';
+  };
+  materialcraft = {
+    port = null;
+    launchArgs = null;
+    connect = null;
+    mcpArgs = ''--read-root "$HOME/Dokumente" --write-root "$HOME/Dokumente"'';
+  };
+  # anicraft: beide Ordner sind Pflicht. `--bridge PORT` gegen `anicraft
+  # --control PORT` gibt es, der Token-Weg ist ungeprueft -> vorerst headless.
+  anicraft = {
+    port = null;
+    launchArgs = null;
+    connect = null;
+    mcpArgs = ''--automation-read-root "$HOME/Dokumente" --automation-write-root "$HOME/Dokumente"'';
+  };
+  # stencilcraft: GUI und CLI nehmen beide `--control PORT`.
+  stencilcraft = {
+    port = 7984;
+    launchArgs = "--control 7984";
+    connect = "--control 7984";
+  };
+  # fieldcraft (tangency-labs, wie solidcraft): GUI `--control PORT`,
+  # CLI `--connect ADDR`. Gegen die laufende GUI noch nicht ausprobiert.
+  fieldcraft = {
+    port = 7985;
+    launchArgs = "--control 7985";
+    connect = "--connect 127.0.0.1:7985";
+  };
+  # pcbcraft (tangency-labs): `--connect PORT` braucht --token-file oder
+  # PCBCRAFT_CONTROL_TOKEN, wo die GUI den Token ablegt ist ungeklaert
+  # -> nur headless.
+  pcbcraft = {
+    port = null;
+    launchArgs = null;
+    connect = null;
+  };
 }

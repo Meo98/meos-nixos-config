@@ -209,4 +209,54 @@ in {
     homepage = "https://solidcraft.io";
     description = "Parametric 3D CAD in pure Rust (desktop, web, MCP automation)";
   };
+
+  # ADDED 2026-12-23: restliche Apps der Suite mit stabilem Linux-Release.
+  # Gleiche Release-Struktur, also derselbe mkCraft und dieselbe Update-Kette
+  # (Eintrag in artcraft-versions.json genuegt, artcraft-update zieht nach).
+  # Bewusst NICHT dabei: craft-launcher (laedt Apps selbst nach, also
+  # imperativ am Nix-Store vorbei; Asset heisst zudem artcraft-launcher) und
+  # loopcraft/boxcraft/autocraft/tokencraft (noch kein Release).
+  figcraft = mkCraft {
+    pname = "figcraft";
+    description = "Interface design and prototyping (Figma-style, in Rust)";
+  };
+
+  anicraft = mkCraft {
+    pname = "anicraft";
+    description = "2D animation editor (Adobe Animate style, in Rust)";
+  };
+
+  texturecraft = mkCraft {
+    pname = "texturecraft";
+    description = "3D texture painting (Substance Painter style, in Rust)";
+  };
+
+  materialcraft = mkCraft {
+    pname = "materialcraft";
+    description = "Node-based material designer (Substance Designer style, in Rust)";
+  };
+
+  fontcraft = mkCraft {
+    pname = "fontcraft";
+    description = "Font manager for the Craft apps";
+  };
+
+  stencilcraft = mkCraft {
+    pname = "stencilcraft";
+    description = "Cutting prep tool (very early development)";
+  };
+
+  # tangency-labs (Hersteller von solidcraft), Feld "owner" in
+  # artcraft-versions.json wie dort.
+  pcbcraft = mkCraft {
+    pname = "pcbcraft";
+    owner = "tangency-labs";
+    description = "Electronics design (schematic and PCB, KiCad compatible, in Rust)";
+  };
+
+  fieldcraft = mkCraft {
+    pname = "fieldcraft";
+    owner = "tangency-labs";
+    description = "Simulation for structures, heat and fluids (FEM, in Rust)";
+  };
 }

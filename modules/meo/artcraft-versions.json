@@ -28,8 +28,8 @@
     "sha256": "8d92fda7d2f6d0c61cb753f025454197a5f4b6d0fe90fa6ce887fd2a0a7a5459"
   },
   "wordcraft": {
-    "version": "0.21.0",
-    "sha256": "caeeab2eb38eb289b556670c565f792bad98ffe587dba045f7a7c281e107f863"
+    "version": "0.22.0",
+    "sha256": "976e2aef6a73c3729927cb514b82968ff16f1710932f8f2ded6cc97d3277dd7b"
   },
   "gridcraft": {
     "version": "0.20.0",
@@ -54,6 +54,40 @@
   "solidcraft": {
     "version": "0.70.0",
     "sha256": "c3814a2d2bb635ed6526c505c123367b9ad03ea1862db68d2c63b2ebe40b2d3d",
+    "owner": "tangency-labs"
+  },
+  "figcraft": {
+    "version": "0.21.0",
+    "sha256": "cbba42e6f9173c68e76dbbfbc1ea08e0be9736191b876353ae39e96e0e441e27"
+  },
+  "anicraft": {
+    "version": "0.3.0",
+    "sha256": "2f6ed01e0e4ffa17c5d771227836113e0323a806ee0a7d8be3530a000322c911"
+  },
+  "texturecraft": {
+    "version": "0.7.4",
+    "sha256": "260330595dbf3204d17035d1efd7781b2bd4e6eb23ab5e2383205cc974fdf128"
+  },
+  "materialcraft": {
+    "version": "0.5.0",
+    "sha256": "1cc3939966d9bcbd780838d539ceaca740cc74a67fa2b465869cb50f89a4d1c0"
+  },
+  "fontcraft": {
+    "version": "0.2.0",
+    "sha256": "7982ee5dcfe6e705ce394b4d1af60f508abf7c9501128b37b9a10d179f62410d"
+  },
+  "stencilcraft": {
+    "version": "0.1.0",
+    "sha256": "e5d3909f54c2a323280080c77f997164b493ee29b4a4ae83b3fe65246190d6de"
+  },
+  "pcbcraft": {
+    "version": "0.3.0",
+    "sha256": "ab17013998c05f43cba9baebd034b49774b3799f35be837f5cb1896a4de754ed",
+    "owner": "tangency-labs"
+  },
+  "fieldcraft": {
+    "version": "0.11.0",
+    "sha256": "b3141a7e496f26760464c1f9e2a1c2d3a7503695931bea212cc88648868fcb0c",
     "owner": "tangency-labs"
   }
 }

@@ -75,7 +75,7 @@ in {
           command = "${inputs.nixpkgs-fallback.legacyPackages.${pkgs.stdenv.hostPlatform.system}.mcp-nixos}/bin/mcp-nixos";
         };
       }
-      # ArtCraft Suite (siehe craftApps oben): dreizehn Server, nur auf meo-work.
+      # ArtCraft Suite (siehe craftApps oben): ein Server je Eintrag, nur auf meo-work.
       # Dazu solidcraft auf beiden Hosts (craftMcpApps).
       // lib.mapAttrs (name: a: {
         command = toString (craftMcp name a);
