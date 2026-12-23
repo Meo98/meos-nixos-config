@@ -60,7 +60,9 @@ in {
   virtualisation.oci-containers.backend = "docker";
   virtualisation.oci-containers.containers.decypharr = {
     image = "cy01/blackhole:v2.7.2";
-    ports = ["127.0.0.1:8282:8282"];
+    # Host-Netz statt Portweiterleitung: Decypharr muss Sonarr/Radarr auf
+    # 127.0.0.1 erreichen (im Bridge-Netz wäre das der Container selbst).
+    # 8282 bleibt trotzdem nur lokal: die Firewall öffnet ihn nirgends.
     environment = {
       # Läuft als UID 1000 (= meo auf dem Host), Gruppe "medien", damit
       # Sonarr/Radarr die Symlinks verschieben und Jellyfin sie lesen kann.
@@ -79,6 +81,7 @@ in {
       "${medien}:${medien}"
     ];
     extraOptions = [
+      "--network=host"
       "--device=/dev/fuse"
       "--cap-add=SYS_ADMIN"
       "--security-opt=apparmor=unconfined"
