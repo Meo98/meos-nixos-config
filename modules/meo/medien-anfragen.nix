@@ -56,11 +56,16 @@ in {
     "d ${medien}/filme 2775 root medien - -"
     "d ${medien}/serien 2775 root medien - -"
     "d ${medien}/downloads 2775 root medien - -"
+    # Pro Kategorie ein Unterordner; fehlt er, melden Sonarr/Radarr "cannot see this directory".
+    "d ${medien}/downloads/sonarr 2775 1000 medien - -"
+    "d ${medien}/downloads/radarr 2775 1000 medien - -"
     "d ${medien}/buecher 2775 root medien - -"
     "d ${medien}/hoerbuecher 2775 root medien - -"
     # rclone im Container (UID 1000) muss hier einhängen dürfen.
     "d ${decypharrMount} 0755 1000 ${toString medienGid} - -"
-    "d /var/lib/decypharr 0700 root root - -"
+    # Gehört dem Container-Benutzer (UID 1000), sonst kann Decypharr seine
+    # config.json nicht speichern ("chmod /app/config.json: permission denied").
+    "d /var/lib/decypharr 0700 1000 ${toString medienGid} - -"
   ];
 
   # Decypharr (nicht in nixpkgs, darum Container). Gibt sich für Sonarr/Radarr

@@ -401,3 +401,10 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
 - 2026-12-23: Gridfinity-Projekt (`~/Dokumente/Private/gridfinity`), Box + Trennkarten in SolidCraft von
   Claude gebaut. **Offene Übung (Stufe 1):** in `karten.sc` den Parameter `Text_3` ändern und die Karte
   neu exportieren (GUI oder `solidcraft-cli run --in karten.sc --param …`). Hinweisstufe 1 gegeben.
+- 2026-12-23/24: Medienserver (Jellyfin, Seerr, Sonarr/Radarr/Prowlarr, Decypharr, Audiobookshelf;
+  `modules/meo/jellyfin.nix`, `medien-anfragen.nix`) von Claude gebaut (User: «mach du»). User selbst:
+  mehrmals `fr`, Weboberflächen-Assistenten (Jellyfin, Decypharr, Seerr) nach Anleitung, Eweka-Abo.
+  Wackelt weiter: Platzhalter/Geheimnisse – generiertes Passwort ging verloren (nicht in Bitwarden gespeichert).
+  Gelernt nebenbei: Store-Paket ≠ Befehl im PATH (`environment.systemPackages`), UID statt Name bei Rechten.
+  **Offene Übung (Stufe 1–2):** in `medien-anfragen.nix` den Wert `nurLokal` lesen und erklären, welche
+  drei Dienste ihn nutzen und was `auth.method = "External"` bewirkt.
