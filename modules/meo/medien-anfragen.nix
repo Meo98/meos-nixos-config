@@ -11,6 +11,9 @@
   #   Seerr 5055, Sonarr 8989, Radarr 7878, Prowlarr 9696.
   medien = "/srv/medien";
   decypharrMount = "/srv/decypharr";
+  # Fest, weil der Decypharr-Container die Zahl als PGID braucht
+  # (976 = was NixOS beim ersten Anlegen vergeben hat).
+  medienGid = 976;
 in {
   services.seerr.enable = true;
   services.sonarr.enable = true;
@@ -18,7 +21,7 @@ in {
   services.prowlarr.enable = true;
 
   # Gemeinsame Gruppe: Sonarr/Radarr legen Ordner an, Jellyfin liest sie.
-  users.groups.medien = {};
+  users.groups.medien.gid = medienGid;
   users.users.sonarr.extraGroups = ["medien"];
   users.users.radarr.extraGroups = ["medien"];
   users.users.jellyfin.extraGroups = ["medien"];
@@ -29,7 +32,8 @@ in {
     "d ${medien}/filme 2775 root medien - -"
     "d ${medien}/serien 2775 root medien - -"
     "d ${medien}/downloads 2775 root medien - -"
-    "d ${decypharrMount} 0755 root root - -"
+    # rclone im Container (UID 1000) muss hier einhängen dürfen.
+    "d ${decypharrMount} 0755 1000 ${toString medienGid} - -"
     "d /var/lib/decypharr 0700 root root - -"
   ];
 
@@ -45,6 +49,17 @@ in {
   virtualisation.oci-containers.containers.decypharr = {
     image = "cy01/blackhole:v2.7.2";
     ports = ["127.0.0.1:8282:8282"];
+    environment = {
+      # Läuft als UID 1000 (= meo auf dem Host), Gruppe "medien", damit
+      # Sonarr/Radarr die Symlinks verschieben und Jellyfin sie lesen kann.
+      PUID = "1000";
+      PGID = toString medienGid;
+      # "Hearsay": P2P-Netz, in dem Decypharr veröffentlicht, welche Torrents
+      # im eigenen TorBox-Konto liegen. Standard an. Aus: verrät den Bestand an
+      # Fremde, und die TorBox-AGB verbieten Teilen.
+      HEARSAY__PUBLISH = "false";
+      HEARSAY__PARTICIPATE = "false";
+    };
     volumes = [
       "/var/lib/decypharr:/app"
       # rshared: der FUSE-Mount im Container wird auch auf dem Host sichtbar.
@@ -56,6 +71,12 @@ in {
       "--cap-add=SYS_ADMIN"
       "--security-opt=apparmor=unconfined"
     ];
+  };
+
+  # Jellyfin erst starten, wenn der TorBox-Mount von Decypharr da sein kann.
+  systemd.services.jellyfin = {
+    wants = ["docker-decypharr.service"];
+    after = ["docker-decypharr.service"];
   };
 
   # Seerr übers Tailnet: https://<host>.tailec8a46.ts.net:5055
