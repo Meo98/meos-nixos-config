@@ -408,3 +408,6 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
   Gelernt nebenbei: Store-Paket ≠ Befehl im PATH (`environment.systemPackages`), UID statt Name bei Rechten.
   **Offene Übung (Stufe 1–2):** in `medien-anfragen.nix` den Wert `nurLokal` lesen und erklären, welche
   drei Dienste ihn nutzen und was `auth.method = "External"` bewirkt.
+- 2026-12-24 Gridfinity: Kippkarten durch Klick-Trenner mit Schild ersetzt (`gen_teiler.py`), von Claude gebaut.
+  User selbst: Entwurfsidee (Schild oben, Pfeil, Raster). Übung vom 23.12. (Text in SolidCraft ändern) noch offen,
+  jetzt in `teiler.sc`: `Text_3` ändern, Pfeil ▲ gegen ▼ tauschen, neu exportieren.

@@ -87,6 +87,9 @@ in {
       # Sonarr/Radarr die Symlinks verschieben und Jellyfin sie lesen kann.
       PUID = "1000";
       PGID = toString medienGid;
+      # 002: Download-Ordner gruppenschreibbar, sonst dürfen Sonarr/Radarr die
+      # Symlinks nicht herausverschieben ("Permission denied" beim Import).
+      UMASK = "002";
       # "Hearsay": P2P-Netz, in dem Decypharr veröffentlicht, welche Torrents
       # im eigenen TorBox-Konto liegen. Standard an. Aus: verrät den Bestand an
       # Fremde, und die TorBox-AGB verbieten Teilen.
