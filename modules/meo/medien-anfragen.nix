@@ -1,4 +1,8 @@
-{config, ...}: let
+{
+  config,
+  lib,
+  ...
+}: let
   # Anfrage-Kette für Jellyfin (2026-12-23, Probelauf auf meo, siehe jellyfin.nix).
   #
   #   Seerr (Wunschliste, Trending, "anfordern")
@@ -8,7 +12,8 @@
   #
   # Alle Weboberflächen hören auf meo; nur Seerr geht zusätzlich ins Tailnet,
   # damit das Handy Wünsche schicken kann. Der Rest bleibt auf localhost:
-  #   Seerr 5055 (Tailnet 8921), Audiobookshelf 13378 (Tailnet 8922), Sonarr 8989, Radarr 7878, Prowlarr 9696.
+  #   Seerr 5055 (Tailnet 8921), Audiobookshelf 13378 (Tailnet 8922), Shelfmark 8084 (Tailnet 8923),
+  #   Sonarr 8989, Radarr 7878, Prowlarr 9696.
   medien = "/srv/medien";
   decypharrMount = "/srv/decypharr";
   # Fest, weil der Decypharr-Container die Zahl als PGID braucht
@@ -34,14 +39,33 @@ in {
 
   # Bücher + Hörbücher: Audiobookshelf (eigene Apps, Fortschritt pro Gerät
   # synchron, liest auch EPUB). Jellyfin kann das nur schlecht. Kein Readarr:
-  # Projekt seit 2025 eingestellt, Metadaten-Server tot. Dateien kommen von Hand
-  # nach ${medien}/{buecher,hoerbuecher}; Ordner pro Buch, bei Hörbüchern
-  # Autor/Titel/*.mp3|m4b.
+  # Projekt seit 2025 eingestellt, Metadaten-Server tot. Dateien kommen über
+  # Shelfmark (unten) nach ${medien}/{buecher,hoerbuecher}.
   services.audiobookshelf = {
     enable = true;
     host = "127.0.0.1";
     port = 13378;
     group = "medien";
+  };
+
+  # Shelfmark: Suchen + Herunterladen von Büchern und Hörbüchern (Port 8084).
+  # Legt fertige Dateien direkt in die Ordner, die Audiobookshelf und Jellyfin lesen.
+  services.shelfmark = {
+    enable = true;
+    environment = {
+      INGEST_DIR = "${medien}/buecher";
+      DESTINATION_AUDIOBOOK = "${medien}/hoerbuecher";
+      BOOK_LANGUAGE = "de,en";
+    };
+  };
+  # Das nixpkgs-Modul sperrt den Dienst ein (ProtectSystem=strict, UMask 0077):
+  # Zielordner freigeben, Gruppe "medien" mitgeben und Dateien gruppenlesbar anlegen.
+  systemd.services.shelfmark.serviceConfig = {
+    SupplementaryGroups = ["medien"];
+    ReadWritePaths = ["${medien}/buecher" "${medien}/hoerbuecher"];
+    UMask = lib.mkForce "0002";
+    # Eigener User-Namespace würde die Gruppe "medien" auf "nobody" abbilden.
+    PrivateUsers = lib.mkForce false;
   };
 
   # Gemeinsame Gruppe: Sonarr/Radarr legen Ordner an, Jellyfin liest sie.
@@ -138,6 +162,21 @@ in {
     };
     script = ''
       ${config.services.tailscale.package}/bin/tailscale serve --bg --https=8922 http://127.0.0.1:${toString config.services.audiobookshelf.port}
+    '';
+  };
+
+  # Shelfmark übers Tailnet: https://<host>.tailec8a46.ts.net:8923
+  systemd.services.shelfmark-tailscale-serve = {
+    description = "Shelfmark: HTTPS über tailscale serve";
+    wantedBy = ["multi-user.target"];
+    after = ["tailscaled.service" "shelfmark.service"];
+    wants = ["tailscaled.service"];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      ${config.services.tailscale.package}/bin/tailscale serve --bg --https=8923 http://127.0.0.1:${config.services.shelfmark.environment.FLASK_PORT}
     '';
   };
 
