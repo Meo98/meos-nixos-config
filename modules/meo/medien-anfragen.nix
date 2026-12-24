@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   # Anfrage-Kette für Jellyfin (2026-12-23, Probelauf auf meo, siehe jellyfin.nix).
@@ -12,13 +13,16 @@
   #
   # Alle Weboberflächen hören auf meo; nur Seerr geht zusätzlich ins Tailnet,
   # damit das Handy Wünsche schicken kann. Der Rest bleibt auf localhost:
-  #   Seerr 5055 (Tailnet 8921), Audiobookshelf 13378 (Tailnet 8922), Shelfmark 8084 (Tailnet 8923),
+  #   Seerr 5055 (Tailnet 8921), Audiobookshelf 13378 (Tailnet 8922), Shelfmark 8084 (Tailnet 8923), SABnzbd 8085,
   #   Sonarr 8989, Radarr 7878, Prowlarr 9696.
   medien = "/srv/medien";
   decypharrMount = "/srv/decypharr";
   # Fest, weil der Decypharr-Container die Zahl als PGID braucht
   # (976 = was NixOS beim ersten Anlegen vergeben hat).
   medienGid = 976;
+  sabPort = 8085;
+  # Schlüssel und Zugangsdaten zur Laufzeit, ausserhalb des Nix-Stores (Repo ist öffentlich).
+  geheim = "/var/lib/medien-geheimnisse";
 
   nurLokal = {
     enable = true;
@@ -56,13 +60,87 @@ in {
       INGEST_DIR = "${medien}/buecher";
       DESTINATION_AUDIOBOOK = "${medien}/hoerbuecher";
       BOOK_LANGUAGE = "de,en";
+      # Quelle: die eigenen Prowlarr-Indexer; Download über SABnzbd (unten).
+      # PROWLARR_API_KEY und SABNZBD_API_KEY kommen aus ${geheim}/shelfmark.env.
+      PROWLARR_ENABLED = "true";
+      PROWLARR_URL = "http://127.0.0.1:9696";
+      PROWLARR_USENET_CLIENT = "sabnzbd";
+      SABNZBD_URL = "http://127.0.0.1:${toString sabPort}";
     };
+  };
+
+  # SABnzbd: echter Usenet-Downloader nur für Bücher/Hörbücher. Decypharr taugt
+  # dafür nicht (kennt nur die Kategorien sonarr/radarr und prüft auf Videodateien).
+  # Platzhalter @…@ ersetzt das Modul beim Start durch den Inhalt der Dateien.
+  services.sabnzbd = {
+    enable = true;
+    group = "medien";
+    settings = {
+      misc = {
+        host = "127.0.0.1";
+        port = sabPort;
+        complete_dir = "${medien}/downloads/buecher";
+        permissions = "775";
+        api_key = "@sab_api@";
+        nzb_key = "@sab_nzb@";
+      };
+      servers.eweka = {
+        name = "news.eweka.nl";
+        displayname = "Eweka";
+        host = "news.eweka.nl";
+        port = 563;
+        ssl = true;
+        # Eweka erlaubt 50; Decypharr nutzt bis 15, hier bleibt Luft.
+        connections = 10;
+        username = "@eweka_user@";
+        password = "@eweka_pass@";
+      };
+    };
+    secretValues = {
+      "@sab_api@" = "${geheim}/sab-api";
+      "@sab_nzb@" = "${geheim}/sab-nzb";
+      "@eweka_user@" = "${geheim}/eweka-user";
+      "@eweka_pass@" = "${geheim}/eweka-pass";
+    };
+  };
+
+  # Sammelt die Geheimnisse ein, statt sie von Hand einzutragen:
+  # SABnzbd-Schlüssel werden einmal gewürfelt, die Eweka-Daten stehen schon in
+  # Decypharrs config.json, der Prowlarr-Schlüssel in dessen config.xml.
+  systemd.services.medien-geheimnisse = {
+    description = "Schlüssel für SABnzbd und Shelfmark bereitstellen";
+    wantedBy = ["multi-user.target"];
+    requiredBy = ["sabnzbd.service" "shelfmark.service"];
+    before = ["sabnzbd.service" "shelfmark.service"];
+    after = ["prowlarr.service"];
+    path = [pkgs.jq pkgs.coreutils pkgs.gnused];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      set -euo pipefail
+      umask 077
+      mkdir -p ${geheim}
+      chmod 0711 ${geheim}
+      cd ${geheim}
+      for f in sab-api sab-nzb; do
+        [ -s "$f" ] || od -An -N16 -tx1 /dev/urandom | tr -d ' \n' > "$f"
+      done
+      jq -j '.usenet.providers[0].username' /var/lib/decypharr/config.json > eweka-user
+      jq -j '.usenet.providers[0].password' /var/lib/decypharr/config.json > eweka-pass
+      chown sabnzbd sab-api sab-nzb eweka-user eweka-pass
+      prowlarr=$(sed -n 's:.*<ApiKey>\(.*\)</ApiKey>.*:\1:p' /var/lib/prowlarr/config.xml)
+      printf 'PROWLARR_API_KEY=%s\nSABNZBD_API_KEY=%s\n' "$prowlarr" "$(cat sab-api)" > shelfmark.env
+    '';
   };
   # Das nixpkgs-Modul sperrt den Dienst ein (ProtectSystem=strict, UMask 0077):
   # Zielordner freigeben, Gruppe "medien" mitgeben und Dateien gruppenlesbar anlegen.
   systemd.services.shelfmark.serviceConfig = {
     SupplementaryGroups = ["medien"];
-    ReadWritePaths = ["${medien}/buecher" "${medien}/hoerbuecher"];
+    # downloads/buecher: fertige SABnzbd-Downloads von dort wegverschieben.
+    ReadWritePaths = ["${medien}/buecher" "${medien}/hoerbuecher" "${medien}/downloads/buecher"];
+    EnvironmentFile = "${geheim}/shelfmark.env";
     UMask = lib.mkForce "0002";
     # Eigener User-Namespace würde die Gruppe "medien" auf "nobody" abbilden.
     PrivateUsers = lib.mkForce false;
@@ -83,6 +161,7 @@ in {
     # Pro Kategorie ein Unterordner; fehlt er, melden Sonarr/Radarr "cannot see this directory".
     "d ${medien}/downloads/sonarr 2775 1000 medien - -"
     "d ${medien}/downloads/radarr 2775 1000 medien - -"
+    "d ${medien}/downloads/buecher 2775 sabnzbd medien - -"
     "d ${medien}/buecher 2775 root medien - -"
     "d ${medien}/hoerbuecher 2775 root medien - -"
     # rclone im Container (UID 1000) muss hier einhängen dürfen.
