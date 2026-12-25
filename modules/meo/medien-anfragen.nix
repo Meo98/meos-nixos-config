@@ -60,6 +60,13 @@ in {
       INGEST_DIR = "${medien}/buecher";
       DESTINATION_AUDIOBOOK = "${medien}/hoerbuecher";
       BOOK_LANGUAGE = "de,en";
+      # Ein Ordner pro Buch (Autor/Titel). Ohne das landen alle Dateien lose im
+      # Zielordner und mehrere Hörbücher vermischen sich. {PartNumber} nummeriert
+      # Mehrdatei-Downloads in Pfadreihenfolge durch (CD 1, CD 2, …).
+      FILE_ORGANIZATION = "organize";
+      TEMPLATE_ORGANIZE = "{Author}/{Title}/{Title}";
+      FILE_ORGANIZATION_AUDIOBOOK = "organize";
+      TEMPLATE_AUDIOBOOK_ORGANIZE = "{Author}/{Title}/{PartNumber - }{Title}";
       # Quelle: die eigenen Prowlarr-Indexer; Download über SABnzbd (unten).
       # PROWLARR_API_KEY und SABNZBD_API_KEY kommen aus ${geheim}/shelfmark.env.
       PROWLARR_ENABLED = "true";
