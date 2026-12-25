@@ -65,6 +65,9 @@ in {
       PROWLARR_ENABLED = "true";
       PROWLARR_URL = "http://127.0.0.1:9696";
       PROWLARR_USENET_CLIENT = "sabnzbd";
+      # Treasure Maps führt Hörbücher oft unter «Audio/Other» statt «Audio/Audiobook».
+      # Ohne Treffer in der Buchkategorie sucht Shelfmark darum von selbst ohne Kategorie.
+      PROWLARR_AUTO_EXPAND = "true";
       SABNZBD_URL = "http://127.0.0.1:${toString sabPort}";
     };
   };
