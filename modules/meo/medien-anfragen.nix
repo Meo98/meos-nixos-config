@@ -75,6 +75,9 @@ in {
   services.sabnzbd = {
     enable = true;
     group = "medien";
+    # Bei stateVersion < 26.05 zeigt configFile standardmässig auf die alte ini.
+    # Dann ignoriert das Modul `settings` und `secretValues` stillschweigend.
+    configFile = null;
     settings = {
       misc = {
         host = "127.0.0.1";

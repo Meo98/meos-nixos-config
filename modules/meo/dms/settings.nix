@@ -96,6 +96,23 @@
 
   overrideFile = (pkgs.formats.json {}).generate "dms-settings-overrides.json" overrides;
 
+  # ADDED 2026-12-25. Wechselnde Hintergruende als Einbrennschutz fuer das OLED.
+  # 0 oder fehlend = aus. Hostlokal (variables.nix), weil der Grund Hardware
+  # ist und weil DMS den Ordner aus dem aktuellen Bild ableitet: liegt das
+  # Bild im Nix-Store, waere der "Ordner" /nix/store.
+  #
+  # Diese Schluessel leben in session.json, nicht in settings.json
+  # (SessionSpec.js: wallpaperCycling*). Zufaellig statt der Reihe nach, damit
+  # nicht jeden Morgen dasselbe Bild zuerst steht.
+  cycleSecs = vars.dmsWallpaperCycleSecs or 0;
+  sessionOverrides = lib.optionalAttrs (cycleSecs > 0) {
+    wallpaperCyclingEnabled = true;
+    wallpaperCyclingMode = "interval";
+    wallpaperCyclingInterval = cycleSecs;
+    wallpaperCyclingRandom = true;
+  };
+  sessionOverrideFile = (pkgs.formats.json {}).generate "dms-session-overrides.json" sessionOverrides;
+
   # Wallpaper fuer die Erstbefuellung. Bevorzugt die Datei im Repo statt des
   # Store-Pfads: der Store-Pfad ueberlebt keine Garbage Collection, das Repo
   # schon, und DMS soll das Bild spaeter selbst wechseln koennen.
@@ -191,6 +208,9 @@ in {
       [[ -f "$wp" ]] || wp="${storeWallpaper}"
       dmsSeed "$HOME/.local/state/DankMaterialShell/session.json" \
         "$(${jq} -n --arg wp "$wp" '{wallpaperPath:$wp, wallpaperPathDark:$wp, wallpaperPathLight:$wp}')"
+      # NACH dmsSeed: dmsEnforce legt eine fehlende Datei selbst an, dann
+      # wuerde dmsSeed sie fuer befuellt halten und das Wallpaper auslassen.
+      dmsEnforce "$HOME/.local/state/DankMaterialShell/session.json" "$(cat ${sessionOverrideFile})"
     fi
   '';
 }

@@ -97,6 +97,12 @@
   # DMS-Konfiguration deklarativ bleiben MUSS statt GUI-Zustand zu werden.
   dmsScreenOff = false;
 
+  # Hintergrundbild alle N Sekunden wechseln (DMS, zufaellig aus dem Ordner
+  # des aktuellen Bildes). Einbrennschutz fuer das OLED, solange dmsScreenOff
+  # aus ist. Schuetzt nur die Flaeche, die das Wallpaper zeigt — Bar und
+  # Fenster bleiben stehen. 0 = aus.
+  dmsWallpaperCycleSecs = 600;
+
   # Clamshell-Modus (modules/meo/scripts/clamshell-toggle.nix, Mod+Alt+D):
   # darf das INTERNE Panel per `niri msg output <eDP> off` abgeschaltet werden,
   # waehrend die Maschine mit zugeklapptem Deckel weiterlaeuft?
