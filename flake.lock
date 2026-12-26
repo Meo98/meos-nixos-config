@@ -154,6 +154,26 @@
         "type": "github"
       }
     },
+    "dogear": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798325488,
+        "narHash": "sha256-3bUHQKerxP1h0W7iFIy4vrW1VQNPhpkN3ikC/Gx7H+4=",
+        "owner": "Meo98",
+        "repo": "dogear",
+        "rev": "508ae8722f63de7f1202032c70f28cabd0c1a0bf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Meo98",
+        "repo": "dogear",
+        "type": "github"
+      }
+    },
     "dux-qt-runtime": {
       "inputs": {
         "nixpkgs": [
@@ -517,6 +537,7 @@
         "antigravity-nix": "antigravity-nix",
         "awww": "awww",
         "dank-material-shell": "dank-material-shell",
+        "dogear": "dogear",
         "home-manager": "home-manager",
         "niri-pip": "niri-pip",
         "nix-flatpak": "nix-flatpak",

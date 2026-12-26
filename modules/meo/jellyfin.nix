@@ -28,8 +28,6 @@ in {
   networking.firewall.extraCommands = ''
     iptables -A nixos-fw -i wlo1 -s 192.168.178.0/24 -p tcp --dport 8096 -j nixos-fw-accept
     iptables -A nixos-fw -i wlo1 -s 192.168.178.0/24 -p udp --dport 7359 -j nixos-fw-accept
-    # Seerr (5055) für Moonfin am TV: Anfragen direkt vom Fernseher aus.
-    iptables -A nixos-fw -i wlo1 -s 192.168.178.0/24 -p tcp --dport 5055 -j nixos-fw-accept
   '';
 
   # Nur im Tailnet: https://<host>.tailec8a46.ts.net:8920 -> Jellyfin (8096).

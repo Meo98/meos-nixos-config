@@ -168,6 +168,15 @@
       flake = false;
     };
 
+    # Dogear (2026-12-26): eigener Lese-Server vor Audiobookshelf, nur meo
+    # (modules/meo/dogear.nix). Öffentliches Repo github.com/Meo98/dogear,
+    # Zweig main (CI kann es holen). Nachziehen nach neuen Commits dort:
+    # nix flake update dogear
+    dogear = {
+      url = "github:Meo98/dogear";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs = inputs@{ self, nixpkgs, nix-flatpak, ... }:
