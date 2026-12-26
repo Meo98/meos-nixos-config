@@ -12,8 +12,8 @@
     "sha256": "b654d12d032decf5a33d5ed9a06dd8843bf966318c1c712d74fc5b55cbd80d26"
   },
   "lightcraft": {
-    "version": "0.23.0",
-    "sha256": "3ff667803365f92868a20ca3ae9f71fbb3de51c36f677cf62eea96bfde123606"
+    "version": "0.24.0",
+    "sha256": "b6be2fcf5debfd1b242b2b947c385c8eaea4e1b643c44dce1c3e60604e31ec89"
   },
   "filmcraft": {
     "version": "0.21.1",
@@ -36,8 +36,8 @@
     "sha256": "1dbbf8f11a7a3af6dff2b7d094107a26e2ff2a5014d5fb9a9553707c0f1d2235"
   },
   "deckcraft": {
-    "version": "0.20.0",
-    "sha256": "55343fb3b2dcb1ffca35623b0f8321cdee59639edfad2c66a30bfba960058ed0"
+    "version": "0.21.0",
+    "sha256": "eb68ab12287e12c6d2ff9b2a8cd928a944f62e318762f8cc74d79037a24cddd3"
   },
   "soundcraft": {
     "version": "0.21.0",
@@ -52,8 +52,8 @@
     "sha256": "6271cb5260f93c0d1c8e8a78bbf6252347cf73f59e22734c8e1905e482655864"
   },
   "solidcraft": {
-    "version": "0.70.0",
-    "sha256": "c3814a2d2bb635ed6526c505c123367b9ad03ea1862db68d2c63b2ebe40b2d3d",
+    "version": "0.73.0",
+    "sha256": "7b3d51f00082ad49780db0f9deb23f931f41c5ac0806f51dc2491e6c29d1a805",
     "owner": "tangency-labs"
   },
   "figcraft": {
@@ -77,8 +77,8 @@
     "sha256": "7982ee5dcfe6e705ce394b4d1af60f508abf7c9501128b37b9a10d179f62410d"
   },
   "stencilcraft": {
-    "version": "0.1.0",
-    "sha256": "e5d3909f54c2a323280080c77f997164b493ee29b4a4ae83b3fe65246190d6de"
+    "version": "0.1.1",
+    "sha256": "667d11534ff160a0f1a0dc6f46618886f394ebe1ca981bbcd41807d93f420937"
   },
   "pcbcraft": {
     "version": "0.3.0",

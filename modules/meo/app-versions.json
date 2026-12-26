@@ -11,9 +11,9 @@
     "source": "electron",
     "feed": "https://rs.jlcone.com/static/APP/app_version/latest-linux.yml",
     "asset": "\\.deb$",
-    "version": "1.0.74",
-    "url": "https://rs.jlcone.com/static/APP/app_version/jlcone-1.0.74.deb",
-    "hash": "sha512-Yx9x3Fc9RAxoVkdmD5k3kCxeOS5GYJkU+IMZVqNxixMIkD43Fjg3i23HX4gZ5FQICQ2da+AJTDhjDSzTosgf+g=="
+    "version": "1.0.75",
+    "url": "https://rs.jlcone.com/static/APP/app_version/jlcone-1.0.75.deb",
+    "hash": "sha512-EgMlya9qklHrRb9qKb0E9XnTrgqDzSpIszCJJDwG05TPy3ykKPU5rn4iDUZ+6+XEmJY63a2fF/cJnVl4wK1oZQ=="
   },
   "orca-slicer": {
     "source": "github",
