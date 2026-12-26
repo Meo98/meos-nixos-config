@@ -21,6 +21,15 @@ in {
   # rclone im PATH, zum Nachschauen (z. B. `rclone lsd`).
   environment.systemPackages = [pkgs.rclone];
 
+  # Heimnetz (2026-12-26, für den TV-Stick im Wohnzimmer): 8096 (HTTP) und 7359/udp
+  # (Server-Suche der Apps) nur auf wlo1 und nur aus 192.168.178.0/24. In fremden WLANs
+  # bleibt alles zu. Achtung: Fritzboxen nutzen oft dasselbe Netz, dort wäre es auch offen
+  # (Jellyfin verlangt trotzdem Login). Läuft vor der Schluss-Ablehnung von nixos-fw.
+  networking.firewall.extraCommands = ''
+    iptables -A nixos-fw -i wlo1 -s 192.168.178.0/24 -p tcp --dport 8096 -j nixos-fw-accept
+    iptables -A nixos-fw -i wlo1 -s 192.168.178.0/24 -p udp --dport 7359 -j nixos-fw-accept
+  '';
+
   # Nur im Tailnet: https://<host>.tailec8a46.ts.net:8920 -> Jellyfin (8096).
   # 443 gehört schon Matrix. Abbauen mit `tailscale serve --https=8920 off`.
   systemd.services.jellyfin-tailscale-serve = {
