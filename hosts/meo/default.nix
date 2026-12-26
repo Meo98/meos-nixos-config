@@ -17,6 +17,7 @@
     ../../modules/meo/jellyfin.nix
     ../../modules/meo/medien-anfragen.nix
     ../../modules/meo/medien-reihen.nix
+    ../../modules/meo/medien-import.nix
     ../../modules/meo/dogear.nix # Lese-Server fürs Handy (2026-12-26)
   ];
 
