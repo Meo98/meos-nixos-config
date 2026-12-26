@@ -16,6 +16,7 @@
     ../../modules/meo/matrix.nix
     ../../modules/meo/jellyfin.nix
     ../../modules/meo/medien-anfragen.nix
+    ../../modules/meo/medien-reihen.nix
   ];
 
   # Add our custom home-manager modules on top of modules/upstream/home/.
