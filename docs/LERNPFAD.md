@@ -415,5 +415,6 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
   niri (Sitzung weg → Login). Grafikspeicher von niri wächst bei zugeklapptem Deckel + Sperre um ~1 GB/min.
   **User selbst:** Deckel-Test (3 min zu, wieder auf) während Claudes Mitschnitt; Hinweis auf die letzte Nacht kam
   von ihm. Ursache: gesperrt + eDP-1 abgemeldet + Monitore aus; Fix `lockScreenPowerOffMonitorsOnLock = false`,
-  Videos aus dem Wallpaper-Ordner gefiltert (Claude). Später als Übung
+  Videos aus dem Wallpaper-Ordner gefiltert, Einbrennschutz `niri/lock-panel-off.nix` (Claude, User: «mach das so»).
+  User: dreimal `fr`, Abschlusstest am Deckel (5 min zu, Speicher flach). Später als Übung
   (Stufe 4): `journalctl -k -b -1 | grep "Out of memory"` selbst lesen.
