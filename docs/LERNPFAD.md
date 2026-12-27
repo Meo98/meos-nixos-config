@@ -411,3 +411,8 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
 - 2026-12-24 Gridfinity: Kippkarten durch Klick-Trenner mit Schild ersetzt (`gen_teiler.py`), von Claude gebaut.
   User selbst: Entwurfsidee (Schild oben, Pfeil, Raster). Übung vom 23.12. (Text in SolidCraft ändern) noch offen,
   jetzt in `teiler.sc`: `Text_3` ändern, Pfeil ▲ gegen ▼ tauschen, neu exportieren.
+- 2026-12-27: «Laptop startet im Standby neu» (meo). Claude: Logs gelesen – kein Neustart, sondern OOM-Kill von
+  niri (Sitzung weg → Login). Grafikspeicher von niri wächst bei zugeklapptem Deckel + Sperre um ~1 GB/min.
+  **User selbst:** Deckel-Test (3 min zu, wieder auf) während Claudes Mitschnitt; Hinweis auf die letzte Nacht kam
+  von ihm. Ursache (niri oder DMS-Sperrbildschirm, seit Update vom 18.12.) noch nicht eingegrenzt. Später als Übung
+  (Stufe 4): `journalctl -k -b -1 | grep "Out of memory"` selbst lesen.

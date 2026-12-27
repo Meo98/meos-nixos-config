@@ -29,13 +29,18 @@ in {
   systemd.services.dogear = {
     description = "Dogear: Lese-Server vor Audiobookshelf";
     wantedBy = ["multi-user.target"];
-    after = ["network.target" "audiobookshelf.service"];
+    after = ["network.target" "audiobookshelf.service" "shelfmark.service"];
+    wants = ["shelfmark.service"];
     environment = {
       DOGEAR_PORT = toString port;
       ABS_URL = "http://127.0.0.1:${toString config.services.audiobookshelf.port}";
+      # Suche und Anfragen (Teil 3) laufen über Shelfmark; Port aus dessen Modul.
+      SHELFMARK_URL = "http://127.0.0.1:${config.services.shelfmark.environment.FLASK_PORT}";
       MEDIEN_DIR = medien;
       # = CacheDirectory unten (systemd legt /var/cache/dogear an).
       CACHE_DIR = "/var/cache/dogear";
+      # = StateDirectory unten (systemd legt /var/lib/dogear an).
+      STATE_DIR = "/var/lib/dogear";
       UNRAR = lib.getExe pkgs.unrar;
       # Ohne UTF-8-Locale kodiert die JVM Dateinamen als ASCII: Umlaute in
       # Pfaden (Argumente an unrar, Dateizugriff) würden zu "?".
