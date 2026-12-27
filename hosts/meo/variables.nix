@@ -103,6 +103,12 @@
   # Fenster bleiben stehen. 0 = aus.
   dmsWallpaperCycleSecs = 600;
 
+  # Monitore N Sekunden nach dem Sperren abschalten, aber nur bei offenem
+  # Deckel (modules/meo/niri/lock-panel-off.nix). Einbrennschutz fuer den
+  # Fall "Deckel vergessen". 0 = aus. Friert das OLED nach dem Aufwecken
+  # wieder ein (alter Freeze, siehe dmsScreenOff), hier auf 0 stellen.
+  lockPanelOffSecs = 60;
+
   # Clamshell-Modus (modules/meo/scripts/clamshell-toggle.nix, Mod+Alt+D):
   # darf das INTERNE Panel per `niri msg output <eDP> off` abgeschaltet werden,
   # waehrend die Maschine mit zugeklapptem Deckel weiterlaeuft?

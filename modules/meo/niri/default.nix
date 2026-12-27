@@ -51,6 +51,7 @@ in {
       ./edge-width.nix
       ./piri.nix
       ./niri-pip.nix
+      ./lock-panel-off.nix
     ]
     ++ hyprlandCompatModules;
 
