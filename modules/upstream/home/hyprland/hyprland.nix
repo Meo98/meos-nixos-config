@@ -27,7 +27,12 @@ in {
   
   home.file = {
     "Pictures/Wallpapers" = {
-      source = ../../../../wallpapers;
+      # MODIFIED 2026-12-27: Videos (.mp4) herausgefiltert. DMS spielt sie als
+      # bewegten Hintergrund ab, und der zufaellige Bildwechsel zog sie mit.
+      source = lib.cleanSourceWith {
+        src = ../../../../wallpapers;
+        filter = path: _type: !(lib.hasSuffix ".mp4" path);
+      };
       recursive = true;
     };
     ".face.icon".source = ./face.jpg;

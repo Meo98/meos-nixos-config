@@ -82,6 +82,15 @@
     fadeToDpmsEnabled = screenOff;
     fadeToDpmsGracePeriod = 5;
 
+    # ADDED 2026-12-27. DMS schaltet sonst beim Sperren sofort alle Monitore
+    # ab. Ist dabei der Laptop-Deckel zu (eDP-1 abgemeldet), waechst der
+    # Grafikspeicher von niri 26.04 um rund 1 GB/min, bis RAM und Swap voll
+    # sind und der Kernel niri beendet (sah aus wie ein Neustart ueber Nacht).
+    # Gemessen: gesperrt + eDP-1 weg + Monitore aus = Leck; fehlt eine der
+    # drei Bedingungen, bleibt der Speicher flach. Erst wieder einschalten,
+    # wenn der Deckel-Test (3 min zu, `drm-total` von niri in fdinfo) flach ist.
+    lockScreenPowerOffMonitorsOnLock = false;
+
     # DMS' Dock ist per Default AUS; Noctalia hatte eines.
     showDock = true;
 
