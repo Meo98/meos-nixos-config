@@ -55,6 +55,8 @@ in {
       SupplementaryGroups = ["medien"];
       CacheDirectory = "dogear";
       StateDirectory = "dogear";
+      # DB und Cover-Schlüssel nur für den Dienst lesbar.
+      StateDirectoryMode = "0700";
       Restart = "on-failure";
       RestartSec = 5;
       # Einsperren: nur lesen in /srv/medien, schreiben nur in Cache/State.

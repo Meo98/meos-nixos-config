@@ -19,6 +19,9 @@
     # ADDED 2026-10-22: insync baut am Kanal-Kopf nicht ohne diesen Fix
     # (.debug-Datei vs. autoPatchelf). Entfernen, sobald nixpkgs repariert ist.
     (import ../../modules/meo/insync-debug-fix.nix)
+    # ADDED 2026-12-27: niri 26.04 verliert Grafikspeicher bei abgeschalteten
+    # Monitoren (OOM-Kill der Sitzung). Ursache und Ausbau-Test in der Datei.
+    (import ../../modules/meo/niri-leak-fix.nix)
     # oder wenn im Repo relativ:
     # (import ../overlays/bambu.nix)
     # REMOVED 2026-11-28: masterpdfeditor-fix.nix, nixpkgs hat selbst 5.9.99.

@@ -161,11 +161,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798384647,
-        "narHash": "sha256-11to5UF0T1gmXG5WxwyYTs4oNkbB0c8D+jSkxZDLRWA=",
+        "lastModified": 1798419071,
+        "narHash": "sha256-ktbjdKHQSLPbBZQBd2BaxA0/R5KW/lNPpQCDEhuZLZI=",
         "owner": "Meo98",
         "repo": "dogear",
-        "rev": "4865a7f6a6898965f0221dee9176508167388ed2",
+        "rev": "c222fed9e775872fe5dbbcb14bfda94e4593062e",
         "type": "github"
       },
       "original": {
