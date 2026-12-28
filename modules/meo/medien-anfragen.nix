@@ -51,6 +51,12 @@ in {
     port = 13378;
     group = "medien";
   };
+  # Die ABS-Datenbank enthält Passwort-Hashes und Anmelde-Token, die nie
+  # ablaufen: Datenordner nur für den Dienst lesbar, neue Dateien privat.
+  systemd.services.audiobookshelf.serviceConfig = {
+    StateDirectoryMode = lib.mkForce "0700";
+    UMask = lib.mkForce "0077";
+  };
 
   # Shelfmark: Suchen + Herunterladen von Büchern und Hörbüchern (Port 8084).
   # Legt fertige Dateien direkt in die Ordner, die Audiobookshelf und Jellyfin lesen.
