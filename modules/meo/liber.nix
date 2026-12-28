@@ -5,42 +5,42 @@
   inputs,
   ...
 }: let
-  # Dogear (2026-12-26, Probelauf nur auf meo): eigener Lese-Server vor
-  # Audiobookshelf für die Handy-App. ABS bleibt Quelle der Wahrheit für
-  # Bibliothek und Fortschritt; Dogear liest nur die Dateien in
+  # Liber (bis 0.6.0 «Dogear», umbenannt 2026-12-28; Probelauf nur auf meo):
+  # eigener Lese-Server vor Audiobookshelf für die Handy-App. ABS bleibt Quelle
+  # der Wahrheit für Bibliothek und Fortschritt; Liber liest nur die Dateien in
   # /srv/medien und rendert Comic-Seiten (CBR/CBZ) in ihren Cache.
-  # Code und Paket: ~/Dokumente/Private/buecherei (Flake-Input `dogear`).
+  # Code und Paket: ~/Dokumente/Private/buecherei (Flake-Input `liber`).
   #
   #   Handy -> https://meo.tailec8a46.ts.net:8924 (tailscale serve)
   #         -> 127.0.0.1:8095 (dieser Dienst) -> ABS 127.0.0.1:13378
   #
   # Kein eigenes Geheimnis: das ABS-Token bringt jede Anfrage selbst mit.
   # callPackage mit den System-pkgs: unrar ist unfrei, allowUnfree gilt hier.
-  paket = pkgs.callPackage "${inputs.dogear}/nix/server.nix" {};
+  paket = pkgs.callPackage "${inputs.liber}/nix/server.nix" {};
   port = 8095;
   medien = "/srv/medien";
 in {
-  users.users.dogear = {
+  users.users.liber = {
     isSystemUser = true;
-    group = "dogear";
+    group = "liber";
   };
-  users.groups.dogear = {};
+  users.groups.liber = {};
 
-  systemd.services.dogear = {
-    description = "Dogear: Lese-Server vor Audiobookshelf";
+  systemd.services.liber = {
+    description = "Liber: Lese-Server vor Audiobookshelf";
     wantedBy = ["multi-user.target"];
     after = ["network.target" "audiobookshelf.service" "shelfmark.service"];
     wants = ["shelfmark.service"];
     environment = {
-      DOGEAR_PORT = toString port;
+      LIBER_PORT = toString port;
       ABS_URL = "http://127.0.0.1:${toString config.services.audiobookshelf.port}";
       # Suche und Anfragen (Teil 3) laufen über Shelfmark; Port aus dessen Modul.
       SHELFMARK_URL = "http://127.0.0.1:${config.services.shelfmark.environment.FLASK_PORT}";
       MEDIEN_DIR = medien;
-      # = CacheDirectory unten (systemd legt /var/cache/dogear an).
-      CACHE_DIR = "/var/cache/dogear";
-      # = StateDirectory unten (systemd legt /var/lib/dogear an).
-      STATE_DIR = "/var/lib/dogear";
+      # = CacheDirectory unten (systemd legt /var/cache/liber an).
+      CACHE_DIR = "/var/cache/liber";
+      # = StateDirectory unten (systemd legt /var/lib/liber an).
+      STATE_DIR = "/var/lib/liber";
       UNRAR = lib.getExe pkgs.unrar;
       # Ohne UTF-8-Locale kodiert die JVM Dateinamen als ASCII: Umlaute in
       # Pfaden (Argumente an unrar, Dateizugriff) würden zu "?".
@@ -48,13 +48,24 @@ in {
       LC_ALL = "C.UTF-8";
     };
     serviceConfig = {
+      # Einmaliger Umzug aus der Dogear-Zeit: alte Daten (Anfragen-DB,
+      # Cover-Schlüssel) nach /var/lib/liber kopieren, solange dort noch
+      # nichts liegt. Der Server benennt dogear.db danach selbst in liber.db
+      # um. /var/lib/dogear bleibt als Sicherung liegen ("+" = als root).
+      ExecStartPre = "+${pkgs.writeShellScript "liber-umzug" ''
+        alt=/var/lib/dogear neu=/var/lib/liber
+        if [ -d "$alt" ] && [ ! -e "$neu/liber.db" ] && [ ! -e "$neu/dogear.db" ]; then
+          cp -a "$alt/." "$neu/"
+          chown -R liber:liber "$neu"
+        fi
+      ''}";
       ExecStart = lib.getExe paket;
-      User = "dogear";
-      Group = "dogear";
+      User = "liber";
+      Group = "liber";
       # Bücher gehören der Gruppe "medien" (siehe medien-anfragen.nix).
       SupplementaryGroups = ["medien"];
-      CacheDirectory = "dogear";
-      StateDirectory = "dogear";
+      CacheDirectory = "liber";
+      StateDirectory = "liber";
       # DB und Cover-Schlüssel nur für den Dienst lesbar.
       StateDirectoryMode = "0700";
       Restart = "on-failure";
@@ -74,11 +85,11 @@ in {
     };
   };
 
-  # Dogear übers Tailnet (Handy-App): https://<host>.tailec8a46.ts.net:8924
-  systemd.services.dogear-tailnet = {
-    description = "Dogear: HTTPS über tailscale serve";
+  # Liber übers Tailnet (Handy-App): https://<host>.tailec8a46.ts.net:8924
+  systemd.services.liber-tailnet = {
+    description = "Liber: HTTPS über tailscale serve";
     wantedBy = ["multi-user.target"];
-    after = ["tailscaled.service" "dogear.service"];
+    after = ["tailscaled.service" "liber.service"];
     wants = ["tailscaled.service"];
     serviceConfig = {
       Type = "oneshot";

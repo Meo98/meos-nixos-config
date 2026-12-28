@@ -154,26 +154,6 @@
         "type": "github"
       }
     },
-    "dogear": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798419071,
-        "narHash": "sha256-ktbjdKHQSLPbBZQBd2BaxA0/R5KW/lNPpQCDEhuZLZI=",
-        "owner": "Meo98",
-        "repo": "dogear",
-        "rev": "c222fed9e775872fe5dbbcb14bfda94e4593062e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Meo98",
-        "repo": "dogear",
-        "type": "github"
-      }
-    },
     "dux-qt-runtime": {
       "inputs": {
         "nixpkgs": [
@@ -358,6 +338,26 @@
         "type": "github"
       }
     },
+    "liber": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798422208,
+        "narHash": "sha256-/SJXY0pQXWHMk6AAOnpmBA2c1Kb3K13PQEcGBln7iB0=",
+        "owner": "Meo98",
+        "repo": "liber",
+        "rev": "96ca1d961236c4ece34354d43188816868107ea6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Meo98",
+        "repo": "liber",
+        "type": "github"
+      }
+    },
     "niri-pip": {
       "flake": false,
       "locked": {
@@ -537,8 +537,8 @@
         "antigravity-nix": "antigravity-nix",
         "awww": "awww",
         "dank-material-shell": "dank-material-shell",
-        "dogear": "dogear",
         "home-manager": "home-manager",
+        "liber": "liber",
         "niri-pip": "niri-pip",
         "nix-flatpak": "nix-flatpak",
         "nix-index-database": "nix-index-database",

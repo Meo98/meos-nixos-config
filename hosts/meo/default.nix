@@ -18,7 +18,7 @@
     ../../modules/meo/medien-anfragen.nix
     ../../modules/meo/medien-reihen.nix
     ../../modules/meo/medien-import.nix
-    ../../modules/meo/dogear.nix # Lese-Server fürs Handy (2026-12-26)
+    ../../modules/meo/liber.nix # Lese-Server fürs Handy (2026-12-26, bis 0.6.0 «Dogear»)
   ];
 
   # Add our custom home-manager modules on top of modules/upstream/home/.

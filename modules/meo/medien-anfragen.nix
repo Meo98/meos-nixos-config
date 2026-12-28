@@ -14,7 +14,7 @@
   # Alle Weboberflächen hören auf meo; nur Seerr geht zusätzlich ins Tailnet,
   # damit das Handy Wünsche schicken kann. Der Rest bleibt auf localhost:
   #   Seerr 5055 (Tailnet 8921), Audiobookshelf 13378 (Tailnet 8922), Shelfmark 8084 (Tailnet 8923), SABnzbd 8085,
-  #   Sonarr 8989, Radarr 7878, Prowlarr 9696, Dogear 8095 (Tailnet 8924, dogear.nix).
+  #   Sonarr 8989, Radarr 7878, Prowlarr 9696, Liber 8095 (Tailnet 8924, liber.nix).
   medien = "/srv/medien";
   decypharrMount = "/srv/decypharr";
   # Fest, weil der Decypharr-Container die Zahl als PGID braucht

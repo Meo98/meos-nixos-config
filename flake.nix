@@ -168,12 +168,12 @@
       flake = false;
     };
 
-    # Dogear (2026-12-26): eigener Lese-Server vor Audiobookshelf, nur meo
-    # (modules/meo/dogear.nix). Öffentliches Repo github.com/Meo98/dogear,
-    # Zweig main (CI kann es holen). Nachziehen nach neuen Commits dort:
-    # nix flake update dogear
-    dogear = {
-      url = "github:Meo98/dogear";
+    # Liber (2026-12-26, bis 0.6.0 «Dogear»): eigener Lese-Server vor
+    # Audiobookshelf, nur meo (modules/meo/liber.nix). Öffentliches Repo
+    # github.com/Meo98/liber, Zweig main (CI kann es holen). Nachziehen:
+    # nix flake update liber
+    liber = {
+      url = "github:Meo98/liber";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
