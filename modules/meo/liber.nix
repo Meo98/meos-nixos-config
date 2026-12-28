@@ -37,6 +37,9 @@ in {
       # Suche und Anfragen (Teil 3) laufen über Shelfmark; Port aus dessen Modul.
       SHELFMARK_URL = "http://127.0.0.1:${config.services.shelfmark.environment.FLASK_PORT}";
       MEDIEN_DIR = medien;
+      # Web-Oberfläche (Teil 6): öffentliche Origin hinter tailscale serve,
+      # falls der Host-Header dort nicht unverändert ankommt (CSRF-Prüfung).
+      LIBER_ORIGIN = "https://meo.tailec8a46.ts.net:8924";
       # = CacheDirectory unten (systemd legt /var/cache/liber an).
       CACHE_DIR = "/var/cache/liber";
       # = StateDirectory unten (systemd legt /var/lib/liber an).
