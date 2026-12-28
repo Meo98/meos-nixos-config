@@ -103,9 +103,9 @@
   # Fenster bleiben stehen. 0 = aus.
   dmsWallpaperCycleSecs = 600;
 
-  # Monitore N Sekunden nach dem Sperren abschalten, aber nur bei offenem
-  # Deckel (modules/meo/niri/lock-panel-off.nix). Einbrennschutz fuer den
-  # Fall "Deckel vergessen". 0 = aus. Friert das OLED nach dem Aufwecken
+  # Monitore abschalten, sobald gesperrt und N Sekunden nichts angefasst
+  # (modules/meo/niri/lock-panel-off.nix). Einbrennschutz fuer den Fall
+  # "Deckel vergessen". Braucht modules/meo/niri-leak-fix.nix. 0 = aus. Friert das OLED nach dem Aufwecken
   # wieder ein (alter Freeze, siehe dmsScreenOff), hier auf 0 stellen.
   lockPanelOffSecs = 60;
 

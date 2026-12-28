@@ -1,18 +1,21 @@
-# Einbrennschutz fuer das OLED: Monitore abschalten, wenn die Sitzung gesperrt
-# ist und der Laptop-Deckel offen steht (2026-12-27).
+# Einbrennschutz fuer das OLED: Monitore abschalten, sobald die Sitzung
+# gesperrt ist und N Sekunden nichts angefasst wurde (2026-12-27).
 #
 # Anlass: Deckel vergessen zu schliessen -> Sperrbildschirm leuchtet 24 h.
 #
-# Warum nicht DMS selbst (`lockScreenPowerOffMonitorsOnLock`)? Weil DMS auch
-# dann abschaltet, wenn der Deckel zu ist. Genau diese Lage laesst niri 26.04
-# Grafikspeicher verlieren, rund 1 GB/min, bis der Kernel niri beendet:
+# GEAENDERT 2026-12-28: Die erste Fassung schaltete nur ab, solange eDP-1
+# angemeldet war, und schaltete wieder ein, wenn eDP-1 verschwand. Grund war
+# das Speicherleck von niri 26.04 bei abgeschalteten Monitoren. Das hat zwei
+# Naechte nicht gehalten: Wird der externe Monitor von Hand abgestellt, meldet
+# niri eDP-1 auch bei geschlossenem Deckel wieder an, und "eDP-1 angemeldet"
+# heisst dann nicht "Deckel offen". Das Leck ist jetzt an der Wurzel behoben
+# (modules/meo/niri-leak-fix.nix, gemessen: 40 s gesperrt + Monitore aus,
+# drm-total flach). Darum gilt hier nur noch: gesperrt + Leerlauf = aus.
+# OHNE das Overlay darf dieser Dienst nicht laufen.
 #
-#   gesperrt + eDP-1 abgemeldet + Monitore aus  ->  Leck
-#
-# Fehlt eine der drei Bedingungen, bleibt der Speicher flach (gemessen ueber
-# `drm-total-*` in /proc/<niri>/fdinfo). Dieser Dienst schaltet darum NUR ab,
-# solange eDP-1 angemeldet ist, und schaltet wieder ein, sobald eDP-1 im
-# gesperrten Zustand verschwindet (Deckel wird nach dem Abschalten zugeklappt).
+# Warum nicht DMS selbst (`lockScreenPowerOffMonitorsOnLock`)? DMS schaltet nur
+# einmal beim Sperren ab. Weckt eine Mausbewegung die Monitore, bleiben sie an.
+# swayidle zaehlt nach jeder Eingabe neu.
 #
 # Zwei Zeitpunkte, weil swayidle jeden Timeout pro Leerlaufphase nur einmal
 # ausloest:
@@ -20,8 +23,7 @@
 #   - 600 + N Sekunden:  DMS sperrt selbst nach 600 s (acLockTimeout in
 #                        modules/meo/dms/settings.nix); beim ersten Timeout war
 #                        die Sitzung dann noch offen
-# Eine Eingabe weckt die Monitore (macht niri selbst) und startet die Zaehlung
-# neu.
+# Eine Eingabe weckt die Monitore (macht niri selbst).
 #
 # Hinweis zum alten OLED-Freeze (variables.nix, dmsScreenOff): das hier IST ein
 # DPMS-Abschalten des internen Panels. Am 27.12. kam das Panel auf Kernel 7.3.8
@@ -38,41 +40,29 @@
   secs = vars.lockPanelOffSecs or 0;
   dmsLockSecs = 600;
 
-  # Schaltet ab, wenn gesperrt UND eDP-1 angemeldet ist; sonst nichts.
+  # Schaltet ab, wenn gesperrt; sonst nichts.
   panelOff = pkgs.writeShellApplication {
     name = "lock-panel-off-now";
-    runtimeInputs = with pkgs; [niri jq];
+    runtimeInputs = with pkgs; [niri];
     text = ''
       [ "$(dms ipc call lock isLocked 2>/dev/null)" = "true" ] || exit 0
-      niri msg --json outputs | jq -e '."eDP-1".logical != null' >/dev/null || exit 0
       niri msg action power-off-monitors
     '';
   };
 
   daemon = pkgs.writeShellApplication {
     name = "lock-panel-off";
-    runtimeInputs = with pkgs; [niri jq swayidle coreutils];
+    runtimeInputs = with pkgs; [swayidle];
     text = ''
-      swayidle -w \
+      exec swayidle -w \
         timeout ${toString secs} ${panelOff}/bin/lock-panel-off-now \
-        timeout ${toString (dmsLockSecs + secs)} ${panelOff}/bin/lock-panel-off-now &
-      idle_pid=$!
-      trap 'kill "$idle_pid" 2>/dev/null || true' EXIT
-
-      # Waechter gegen das Leck: gesperrt und eDP-1 weg -> Monitore an.
-      while sleep 20; do
-        kill -0 "$idle_pid" 2>/dev/null || exit 1
-        [ "$(dms ipc call lock isLocked 2>/dev/null)" = "true" ] || continue
-        if ! niri msg --json outputs | jq -e '."eDP-1".logical != null' >/dev/null; then
-          niri msg action power-on-monitors || true
-        fi
-      done
+        timeout ${toString (dmsLockSecs + secs)} ${panelOff}/bin/lock-panel-off-now
     '';
   };
 in {
   systemd.user.services.lock-panel-off = lib.mkIf (secs > 0) {
     Unit = {
-      Description = "OLED-Einbrennschutz: Monitore aus bei Sperre und offenem Deckel";
+      Description = "OLED-Einbrennschutz: Monitore aus bei Sperre und Leerlauf";
       After = ["niri.service"];
       PartOf = ["graphical-session.target"];
     };

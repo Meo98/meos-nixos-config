@@ -418,3 +418,9 @@ Claude liest das zu Beginn und trägt nach Sessions nach. Selber editieren erlau
   Videos aus dem Wallpaper-Ordner gefiltert, Einbrennschutz `niri/lock-panel-off.nix` (Claude, User: «mach das so»).
   User: dreimal `fr`, Abschlusstest am Deckel (5 min zu, Speicher flach). Später als Übung
   (Stufe 4): `journalctl -k -b -1 | grep "Out of memory"` selbst lesen.
+- 2026-12-28: Nachtrag zum 27.12.: der Fix hielt nicht (zwei weitere OOM-Kills). Eigentliche Ursache ist ein
+  bekannter Fehler in niri 26.04 (räumt Bildpuffer nur nach einem gezeichneten Bild auf; Monitore aus = nie).
+  Claude: Overlay `modules/meo/niri-leak-fix.nix` mit zwei Patches, `lock-panel-off.nix` vereinfacht.
+  **User selbst:** `fr`, Reboot aus eigenem Verdacht («Config noch nicht aktiv») – der Verdacht stimmte: `fr`
+  startet niri nicht neu. Hinweis, dass er den externen Monitor nachts selbst abstellt, hat den Fehler im Dienst
+  erklärt. Merkpunkt für später: `readlink /proc/$(pgrep -x niri)/exe` zeigt, welches Programm wirklich läuft.

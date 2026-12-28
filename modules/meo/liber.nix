@@ -40,6 +40,8 @@ in {
       # Web-Oberfläche (Teil 6): öffentliche Origin hinter tailscale serve,
       # falls der Host-Header dort nicht unverändert ankommt (CSRF-Prüfung).
       LIBER_ORIGIN = "https://meo.tailec8a46.ts.net:8924";
+      # Verwaltung (Teil 7): Knopf «In Audiobookshelf öffnen» zeigt hierhin.
+      ABS_WEB_URL = "https://meo.tailec8a46.ts.net:8922/audiobookshelf";
       # = CacheDirectory unten (systemd legt /var/cache/liber an).
       CACHE_DIR = "/var/cache/liber";
       # = StateDirectory unten (systemd legt /var/lib/liber an).
