@@ -6,15 +6,17 @@
   ...
 }: let
   # Liber (bis 0.6.0 «Dogear», umbenannt 2026-12-28; Probelauf nur auf meo):
-  # eigener Lese-Server vor Audiobookshelf für die Handy-App. ABS bleibt Quelle
-  # der Wahrheit für Bibliothek und Fortschritt; Liber liest nur die Dateien in
-  # /srv/medien und rendert Comic-Seiten (CBR/CBZ) in ihren Cache.
+  # eigener Lese-Server vor Audiobookshelf für Handy-App und Web. Ab 0.9.0 scannt
+  # Liber die Bibliothek selbst (/srv/medien nur lesend; Index, Cover und
+  # Comic-Seiten in State/Cache). Anmeldung und Fortschritt bleiben bis zur
+  # Ablösung in ABS.
   # Code und Paket: ~/Dokumente/Private/buecherei (Flake-Input `liber`).
   #
   #   Handy -> https://meo.tailec8a46.ts.net:8924 (tailscale serve)
   #         -> 127.0.0.1:8095 (dieser Dienst) -> ABS 127.0.0.1:13378
   #
-  # Kein eigenes Geheimnis: das ABS-Token bringt jede Anfrage selbst mit.
+  # Geheimnis: nur der Lese-Schlüssel für den ID-Abgleich (LoadCredential unten);
+  # sonst bringt jede Anfrage ihr ABS-Token selbst mit.
   # callPackage mit den System-pkgs: unrar ist unfrei, allowUnfree gilt hier.
   paket = pkgs.callPackage "${inputs.liber}/nix/server.nix" {};
   port = 8095;
@@ -42,6 +44,13 @@ in {
       LIBER_ORIGIN = "https://meo.tailec8a46.ts.net:8924";
       # Verwaltung (Teil 7): Knopf «In Audiobookshelf öffnen» zeigt hierhin.
       ABS_WEB_URL = "https://meo.tailec8a46.ts.net:8922/audiobookshelf";
+      # Eigene Bibliothek (ab 0.9.0, abgenommen 2026-12-29), Hybrid: Anmeldung und
+      # Fortschritt bleiben in ABS. Rückfall: LIBER_BACKEND = "abs".
+      LIBER_BACKEND = "nativ";
+      # API-Schlüssel des ABS-Kontos «liber-dienst» (Typ User, nur lesen) für den
+      # ID-Abgleich. systemd liest ~/.liber-abs-token als root und legt ihn 0400
+      # nur für diesen Dienst unter $CREDENTIALS_DIRECTORY ab; nicht im Repo.
+      ABS_ADMIN_TOKEN_FILE = "/run/credentials/liber.service/abs-token";
       # = CacheDirectory unten (systemd legt /var/cache/liber an).
       CACHE_DIR = "/var/cache/liber";
       # = StateDirectory unten (systemd legt /var/lib/liber an).
@@ -65,6 +74,7 @@ in {
         fi
       ''}";
       ExecStart = lib.getExe paket;
+      LoadCredential = ["abs-token:/home/meo/.liber-abs-token"];
       User = "liber";
       Group = "liber";
       # Bücher gehören der Gruppe "medien" (siehe medien-anfragen.nix).
