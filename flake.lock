@@ -345,11 +345,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798508419,
-        "narHash": "sha256-CeQC8HY7J50GEs+gFYmne+GNFJCfCzZ8Cmiqx18pOzI=",
+        "lastModified": 1798574414,
+        "narHash": "sha256-rCZg2MCvNTnD7461VQ0BBTAIke6KqN5xZyENtHRlhpo=",
         "owner": "Meo98",
         "repo": "liber",
-        "rev": "bedb2a099f5dea7271b8c588af56a71073635122",
+        "rev": "52b5b62ff4ed18b0e163a4a02da19f3cf6fd92e1",
         "type": "github"
       },
       "original": {
